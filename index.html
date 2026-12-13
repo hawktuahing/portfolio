@@ -3,9 +3,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<link rel="preload" as="image" href="media/pre_statue.webp" fetchpriority="high"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Makhsum Yunusov — Portfolio</title>
-<meta content="A one-page design portfolio for a creative AI designer. Visitors scroll through looping product films, website hero videos, 3D-style renders and app motion pieces, each with a short case note. Warm off-white editorial layout with large type and full-width video, similar to a studio showreel page or Behance profile." name="claude:search"/>
+<meta content="A one-page design portfolio for a creative AI designer. Visitors scroll through looping product films, website hero videos, 3D-style renders and app motion pieces, each with a short case note. Dark graphite editorial layout with large type, full-width video and a marble statue preloader, in English, Russian and Uzbek, similar to a studio showreel page or Behance profile." name="claude:search"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -43,13 +44,116 @@ html{scroll-padding-top:24px}
 .links a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;text-decoration:none;color:var(--ink)}
 .links a:hover{border-color:var(--acc);color:var(--acc)}
 </style>
+<style>
+.navbar{position:sticky;top:0;z-index:40;transition:transform .45s cubic-bezier(.2,.8,.2,1);will-change:transform;background:rgba(35,35,35,.94)}
+html{scroll-padding-top:84px}
+.navbar.hide{transform:translateY(-100%)}
+.pre{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:hidden;transition:background-color .9s ease .25s}
+.pre-half{position:absolute;inset:0;background:url(media/pre_statue.webp) 50% 42%/auto 88vh no-repeat;opacity:0;transition:transform 1.2s cubic-bezier(.76,0,.24,1),opacity 1.2s ease}
+.pre-half{--mx:linear-gradient(90deg,transparent calc(50vw - 35vh),#000 calc(50vw - 18vh),#000 calc(50vw + 18vh),transparent calc(50vw + 35vh));--my:linear-gradient(180deg,#000 72%,transparent 93%);-webkit-mask-image:var(--mx),var(--my);-webkit-mask-composite:source-in;mask-image:var(--mx),var(--my);mask-composite:intersect}
+.pre-half.l{clip-path:inset(0 50% 0 0)}.pre-half.r{clip-path:inset(0 0 0 50%)}
+@keyframes prein{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.pre.done{background-color:transparent;pointer-events:none}
+.pre.ready .pre-half{animation:prein 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+.pre.done .pre-half{animation:none;opacity:0}
+.pre.done .pre-half.l{transform:translateX(-45vw)}.pre.done .pre-half.r{transform:translateX(45vw)}
+.pre.done .pre-in{opacity:0;transform:translateY(12px)}
+.pre-in{position:absolute;left:clamp(24px,5vw,64px);bottom:clamp(28px,6vh,64px);width:min(340px,70vw);transition:opacity .5s ease,transform .5s ease}
+.pre-name{font:700 clamp(34px,5vw,52px)/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);overflow:hidden}
+.pre-name span{display:block;transform:translateY(105%);animation:preup .8s cubic-bezier(.2,.8,.2,1) forwards}
+.pre-name span+span{animation-delay:.08s}
+.pre-name i{font-style:normal;color:var(--acc)}
+@keyframes preup{to{transform:none}}
+.pre-bar{height:2px;background:var(--line);margin-top:28px;overflow:hidden}
+.pre-bar b{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.pre-num{font:500 13px/1 "Inter",sans-serif;color:var(--mute);margin-top:12px;font-variant-numeric:tabular-nums;text-align:right}
+body.loading{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pre{display:none}}
+</style><style>
+.side-statue{position:fixed;top:0;height:100vh;width:calc(50vw - 630px);overflow:hidden;z-index:0;pointer-events:none;opacity:.8}
+
+.side-statue.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 80%,transparent 100%)}
+.side-statue.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000 80%,transparent 100%);mask-image:linear-gradient(270deg,#000 80%,transparent 100%)}
+.side-statue img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);background:none;border-radius:0;
+-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+body>*:not(.pre):not(.side-statue):not(.navbar):not(script):not(style){position:relative;z-index:1}
+@media(max-width:1700px){.side-statue{display:none}}
+.foot{position:relative;overflow:hidden;background:#1a1a1a!important;color:var(--ink)!important;padding:96px 0!important;min-height:72vh;box-sizing:border-box;display:flex;align-items:center;border-top:1px solid var(--line)}
+.foot>.w{width:100%}
+.foot .w{position:relative;z-index:1;transform:translateY(60px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s,opacity .8s ease .55s}
+.foot.open .w{transform:none;opacity:1}
+
+</style>
+<style>
+/* ---- uncover + circle footer ---- */
+.page-wrap{display:block;position:relative;z-index:2;background:var(--bg);border-radius:0 0 36px 36px;box-shadow:0 40px 80px rgba(0,0,0,.55);padding-bottom:40px}
+.foot{position:sticky!important;bottom:0;z-index:0!important;clip-path:circle(0% at 50% 100%);transition:clip-path 1.25s cubic-bezier(.76,0,.24,1)}
+.foot.open{clip-path:circle(150% at 50% 100%)}
+.side-statue{z-index:3!important;transition:opacity .6s ease}
+body.foot-on .side-statue{opacity:0!important}
+body>*:not(.pre):not(.side-statue):not(.navbar):not(script):not(style):not(.foot):not(.ux-cursor):not(.ux-progress){position:relative;z-index:2}
+/* ---- scroll reveal ---- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-h{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1s cubic-bezier(.76,0,.24,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv-h.in{clip-path:inset(0 0 -10% 0);transform:none}
+/* ---- media hover ---- */
+figure{overflow:visible;position:relative}
+figure .mw{position:relative;overflow:hidden;border-radius:6px;transform:translateZ(0) scale(1);transform-origin:50% 55%;transition:transform .65s cubic-bezier(.3,1.35,.45,1),box-shadow .65s cubic-bezier(.3,1.35,.45,1);will-change:transform;backface-visibility:hidden;contain:paint}
+figure .mw>video,figure .mw>img{display:block;width:100%;transform:translateZ(0) scale(1);transition:transform .65s cubic-bezier(.3,1.35,.45,1);backface-visibility:hidden}
+figure:hover{z-index:5}
+figure:hover .mw{transform:translateZ(0) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+figure:hover .mw>video,figure:hover .mw>img{transform:translateZ(0) scale(1.03)}
+figure figcaption{transition:color .4s cubic-bezier(.65,0,.35,1)}
+figure:hover figcaption{color:var(--acc)}
+/* ---- nav underline ---- */
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.76,0,.24,1)}
+.top nav a:hover::after,.top nav a.cur::after{transform:scaleX(1);transform-origin:left}
+/* ---- scroll progress ---- */
+.ux-progress{position:fixed!important;left:0;top:0;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:60!important;pointer-events:none}
+/* ---- cursor ---- */
+.ux-cursor{position:fixed!important;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--acc);z-index:90!important;pointer-events:none;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s;display:grid;place-items:center;font:600 11px Inter,sans-serif;color:#141414;letter-spacing:.04em;opacity:0}
+.ux-cursor.on{opacity:1}
+.ux-cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(163,200,255,.18);border:1.5px solid var(--acc)}
+.ux-cursor.link{width:34px;height:34px;margin:-17px 0 0 -17px;background:transparent;border:1.5px solid var(--acc)}
+@media (pointer:coarse){.ux-cursor{display:none}}
+/* ---- magnetic ---- */
+.mag{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.rv,.rv-h{opacity:1!important;transform:none!important;clip-path:none!important}.foot{clip-path:none}.ux-cursor{display:none}}
+</style>
+<style>
+/* entry choice */
+.pre-choose{display:flex;gap:10px;margin-top:22px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.pre.choosing .pre-choose{opacity:1;transform:none;pointer-events:auto}
+.pre.choosing .pre-bar,.pre.choosing .pre-num{opacity:0;transition:opacity .4s}
+.pre-choose button{display:inline-flex;align-items:center;gap:10px;font:500 14px Inter,sans-serif;border-radius:99px;padding:11px 18px;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.35,.45,1),background .3s,color .3s,border-color .3s}
+.pre-choose .on{background:var(--acc);color:#141414;border:1px solid var(--acc)}
+.pre-choose .off{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pre-choose button:hover{transform:translateY(-2px) scale(1.04)}
+.pre-choose .off:hover{border-color:var(--ink)}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.eq i{width:2px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}.eq i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.eq.flat i{animation:none;transform:scaleY(.25)}
+/* music toggle */
+.music{position:fixed!important;left:20px;bottom:20px;z-index:70!important;display:inline-flex;align-items:center;gap:9px;background:rgba(35,35,35,.9);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:9px 14px;font:500 12px Inter,sans-serif;cursor:pointer;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.3,1.35,.45,1),border-color .3s}
+.music.show{opacity:1;transform:none;pointer-events:auto}
+.music:hover{border-color:var(--acc)}
+.music .eq{color:var(--acc)}
+</style>
 </head>
-<body>
+<body><audio id="bgm" src="media/music.mp3" loop preload="none"></audio><button class="music" type="button" aria-label="Music on or off"><span class="eq flat"><i></i><i></i><i></i><i></i></span><span class="mlabel">Sound off</span></button><div class="ux-progress" aria-hidden="true"></div><div class="ux-cursor" aria-hidden="true"></div><div aria-hidden="true" class="pre"><div class="pre-half l"></div><div class="pre-half r"></div><div class="pre-in"><div class="pre-name"><span>Makhsum</span><span>Yunusov<i>.</i></span></div><div class="pre-bar"><b></b></div><div class="pre-num">0</div><div class="pre-choose"><button class="on" type="button"><span class="eq"><i></i><i></i><i></i><i></i></span><span data-t="on">Enter with sound</span></button><button class="off" type="button"><span data-t="off">Without sound</span></button></div></div></div><div aria-hidden="true" class="side-statue l"><img alt="" src="media/side_l_dots.webp"/></div><div aria-hidden="true" class="side-statue r"><img alt="" src="media/side_r_glow.webp"/></div><div class="navbar"><div class="w"><header class="top">
+<strong style="font-family:'Inter Tight';font-size:16px">Makhsum Yunusov</strong>
+<nav><a data-i="0" href="#product">Product &amp; 3D</a><a data-i="1" href="#ads">Ads</a><a data-i="2" href="#fintech">Fintech</a><a data-i="3" href="#web">Web</a><a data-i="4" href="#invitations">Invitations</a><a data-i="5" href="#contact">Contact</a></nav>
+<div aria-label="Language" class="langs" role="group"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="uz">UZ</button></div></header></div></div>
+<main class="page-wrap">
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:14px}
 .top nav{display:flex;gap:20px;flex-wrap:wrap}.top nav a{text-decoration:none}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;padding:56px 0 48px}
-.hero h1{font-size:clamp(44px,7vw,88px);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:end;padding:72px 0 64px}
+.hero h1{font-size:clamp(56px,10vw,140px);font-weight:700;letter-spacing:-.04em}
 .hero h1 span{color:var(--acc)}
 .hero video{clip-path:inset(1.5% 0 1.5% 0 round 6px)}
 .role{font-family:"Inter Tight";font-size:20px;font-weight:500;margin:18px 0 14px}
@@ -58,21 +162,16 @@ html{scroll-padding-top:24px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px}}
 </style>
 <div class="w">
-<header class="top">
-<strong style="font-family:'Inter Tight';font-size:16px">Makhsum Yunusov</strong>
-<nav><a data-i="0" href="#product">Product &amp; 3D</a><a data-i="1" href="#ads">Ads</a><a data-i="2" href="#fintech">Fintech</a><a data-i="3" href="#web">Web</a><a data-i="4" href="#invitations">Invitations</a><a data-i="5" href="#contact">Contact</a></nav>
-<div aria-label="Language" class="langs" role="group"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="uz">UZ</button></div></header>
 <section class="hero">
 <div>
 <h1>Makhsum<br/>Yunusov<span>.</span></h1>
 <p class="role" data-i="6">Creative AI Designer</p>
 <p class="lede" data-i="7">Product films, website hero loops and app motion, built from still frame to final cut with AI video, 3D and compositing. Based in Tashkent.</p>
-<div class="contact"><a class="tg" href="https://t.me/mhsm_ft" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Telegram</a>
+<div class="contact"><a class="tg" href="https://t.me/mhsm_ft" rel="noopener" target="_blank"><svg aria-hidden="true" height="15" viewbox="0 0 24 24" width="15"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z" fill="currentColor"></path></svg>Telegram</a>
 <a href="mailto:makhsum.yunusov@gmail.com">makhsum.yunusov@gmail.com</a>
 <span>+998 95 030 07 50</span>
 </div>
 </div>
-<video aria-label="Camera moves from the toothbrush body into its bristles and fades to white" autoplay="" loop="" muted="" playsinline="" poster="media/toothfairy_film.jpg" src="media/toothfairy_film.mp4"></video>
 </section>
 </div>
 <style>
@@ -97,27 +196,27 @@ figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 .phead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-bottom:20px}
 .phead h3{font-size:24px;font-weight:600}.phead p{margin:0;max-width:62ch}
 .wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.osb{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.osb{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.osb1{grid-template-columns:minmax(0,1fr)}
 @media(max-width:860px){.chead,.phead{grid-template-columns:minmax(0,1fr);gap:12px}.osb,.wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top nav{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;max-width:100%}.top nav a{white-space:nowrap;flex-shrink:0}.top{flex-direction:column;align-items:flex-start;gap:10px}.phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{gap:10px}.case{padding:40px 0 48px}.proj{margin-top:32px}}
 </style>
 <div class="w">
 <section class="case" id="product">
-<div class="chead"><h2 data-n="01" data-i="8">Product film &amp; 3D</h2><p data-i="9">Product films, renders and app motion.</p></div>
+<div class="chead"><h2 data-i="8" data-n="01">Product film &amp; 3D</h2><p data-i="9">Product films, renders and app motion.</p></div>
 <div class="proj">
-<div class="phead"><div><h3 data-i="10">Electric toothbrush brand</h3><div class="meta" data-i="11">Agency project · 2026</div></div><p data-i="12">The film at the top of this page: a camera move that dives into the brush head and through the bristles on a clean white field, ending on white to hand off to the next section of the site. Made with AI video from product renders, finish matched to the real brush. I also animated the app screens: face scan, teeth alignment and a video consultation.</p></div>
+<div class="phead"><div><h3 data-i="10">Electric toothbrush brand</h3><div class="meta" data-i="11">Agency project · 2026</div></div><p data-i="12">A product film: a camera move that dives into the brush head and through the bristles on a clean white field, ending on white to hand off to the next section of the client's site. Made with AI video from product renders, finish matched to the real brush. I also animated the app's face-scan screens and made short product motion clips.</p></div>
 <div class="grid3">
+<figure><video aria-label="Camera moves from the toothbrush body into its bristles and fades to white" class="sq" loop="" muted="" playsinline="" poster="media/toothfairy_film.jpg" preload="metadata" src="media/toothfairy_film.mp4"></video><figcaption data-i="65">Product film</figcaption></figure>
 <figure><img alt="Electric toothbrush on white" class="sq" loading="lazy" src="media/tf_brush.jpg"/><figcaption data-i="13">Product render</figcaption></figure>
 <figure><img alt="Translucent teeth model with blue scan mesh" class="sq" loading="lazy" src="media/tf_teeth_scan.jpg"/><figcaption data-i="14">Teeth scan</figcaption></figure>
-<figure><img alt="Phone screen with a video consultation with a dentist" class="sq" loading="lazy" src="media/tf_call.jpg" style="object-position:50% 20%"/><figcaption data-i="15">App: video consultation</figcaption></figure>
 <figure><video aria-label="Face scan mesh appears over a smiling man" autoplay="" class="sq" loop="" muted="" playsinline="" poster="media/tf_scan_1.jpg" preload="metadata" src="media/tf_scan_1.mp4"></video><figcaption data-i="16">App: face scan</figcaption></figure>
-<figure><video aria-label="Scan straightens a man's teeth" autoplay="" class="sq" loop="" muted="" playsinline="" poster="media/tf_smile.jpg" preload="metadata" src="media/tf_smile.mp4"></video><figcaption data-i="17">App: alignment preview</figcaption></figure>
+<figure><video aria-label="Toothbrush turns slowly on a white field" class="sq" loop="" muted="" playsinline="" poster="media/tf_brush_move.jpg" preload="metadata" src="media/tf_brush_move.mp4"></video><figcaption data-i="17">Product motion</figcaption></figure>
 <figure><video aria-label="Face scan mesh appears over a smiling woman" autoplay="" class="sq" loop="" muted="" playsinline="" poster="media/tf_scan_2.jpg" preload="metadata" src="media/tf_scan_2.mp4"></video><figcaption data-i="18">App: face scan</figcaption></figure>
 </div>
 </div>
 </section>
 <section class="case" id="ads">
-<div class="chead"><h2 data-n="02" data-i="19">Ads &amp; social video</h2><p data-i="20">Reels and short spots for brands, generated, rendered in 3D and edited.</p></div>
+<div class="chead"><h2 data-i="19" data-n="02">Ads &amp; social video</h2><p data-i="20">Reels and short spots for brands, generated, rendered in 3D and edited.</p></div>
 <div class="proj">
 <div class="phead"><div><h3 data-i="21">Property lender, UK</h3><div class="meta" data-i="22">Agency project · 2026</div></div><p data-i="23">A crane stacks a London house storey by storey while a counter runs down to “approval in 10 days”. Two Blender pieces: a tiled wall and a bathroom wall where tiles flip to show the hook, the offer and the logo. Modelled, lit and rendered in Cycles, graded in DaVinci.</p></div>
 <div class="phones">
@@ -136,7 +235,7 @@ figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 </div>
 </section>
 <section class="case" id="fintech">
-<div class="chead"><h2 data-n="03" data-i="33">Fintech motion</h2><p data-i="34">Static key visuals for financial brands turned into short loops.</p></div>
+<div class="chead"><h2 data-i="33" data-n="03">Fintech motion</h2><p data-i="34">Static key visuals for financial brands turned into short loops.</p></div>
 <div class="proj">
 <div class="phead"><div><h3 data-i="35">Cards, stats and logos</h3><div class="meta" data-i="36">Agency projects · 2026</div></div><p data-i="37">A card spinning out of a light portal and orbiting a dark globe, a stat card sliding over a field of partner cards, and a logo of chrome spheres that dissolve into water and reassemble.</p></div>
 <div class="phones">
@@ -150,19 +249,18 @@ figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 </div>
 </section>
 <section class="case" id="web">
-<div class="chead"><h2 data-n="04" data-i="42">Web design</h2><p data-i="43">Websites I designed and built.</p></div>
+<div class="chead"><h2 data-i="42" data-n="04">Web design</h2><p data-i="43">Websites I designed and built.</p></div>
 <div class="proj">
-<div class="phead"><div><h3 data-i="44">Osborn</h3><div class="meta" data-i="45">Personal concept · 2026</div><div class="links"><a href="https://osborn-site.vercel.app" target="_blank" rel="noopener">osborn-site.vercel.app ↗</a></div></div><p data-i="46">A founder website for a fictional tech magnate: editorial white layout, oversized portraits cut out on white, smooth scroll and reveal motion, an audio bar and a full numbers, values and ventures structure. I designed it, generated and retouched the imagery, and built the page. A darker first version in magenta and black came before it.</p></div>
-<div class="grid2 osb">
-<figure><img alt="Full page of the dark magenta first version of the Osborn website, in two columns" loading="lazy" src="media/osborn_dark.jpg"/><figcaption data-i="47">First version, full page</figcaption></figure>
+<div class="phead"><div><h3 data-i="44">Osborn</h3><div class="meta" data-i="45">Personal concept · 2026</div><div class="links"><a href="https://osborn-site.vercel.app" rel="noopener" target="_blank">osborn-site.vercel.app ↗</a></div></div><p data-i="46">A founder website for a fictional tech magnate: editorial white layout, oversized portraits cut out on white, smooth scroll and reveal motion, an audio bar and a full numbers, values and ventures structure. I designed it, generated and retouched the imagery, and built the page.</p></div>
+<div class="grid2 osb osb1">
 <figure><video aria-label="Scrolling through the white Osborn website" autoplay="" loop="" muted="" playsinline="" poster="media/osborn_scroll.jpg" preload="metadata" src="media/osborn_scroll.mp4"></video><figcaption data-i="48">Final version, desktop scroll</figcaption></figure>
 </div>
 </div>
 </section>
 <section class="case" id="invitations">
-<div class="chead"><h2 data-n="05" data-i="49">Invitations</h2><p data-i="50">Wedding invitations: motion invitations to send in messengers, and invitation websites.</p></div>
+<div class="chead"><h2 data-i="49" data-n="05">Invitations</h2><p data-i="50">Wedding invitations: motion invitations to send in messengers, and invitation websites.</p></div>
 <div class="proj">
-<div class="phead"><div><h3 data-i="51">Invitated</h3><div class="meta" data-i="52">Own studio · 2026</div><div class="links"><a href="https://invitated-sealed.vercel.app" target="_blank" rel="noopener">Sealed ↗</a><a href="https://invitated-bow.vercel.app" target="_blank" rel="noopener">Bow ↗</a></div></div><p data-i="53">My own wedding invitation studio. The website opens on a night sky the guest flies through into a veil on a seaside terrace; the date unlocks when you hold its rosette, the day's programme draws itself along a vine, a map flies over Tashkent down to the venue, and a dress code, RSVP and countdown close it. Design, generated scenes, illustration and motion are mine; the site is built with Claude Code.</p></div>
+<div class="phead"><div><h3 data-i="51">Invitated</h3><div class="meta" data-i="52">Own studio · 2026</div><div class="links"><a href="https://invitated-sealed.vercel.app" rel="noopener" target="_blank">Sealed ↗</a><a href="https://invitated-bow.vercel.app" rel="noopener" target="_blank">Bow ↗</a></div></div><p data-i="53">My own wedding invitation studio. The website opens on a night sky the guest flies through into a veil on a seaside terrace; the date unlocks when you hold its rosette, the day's programme draws itself along a vine, a map flies over Tashkent down to the venue, and a dress code, RSVP and countdown close it. Design, generated scenes, illustration and motion are mine; the site is built with Claude Code.</p></div>
 <div class="phones">
 <figure><video aria-label="Phone walkthrough of a black and white wedding invitation website" autoplay="" loop="" muted="" playsinline="" poster="media/invitated_mono.jpg" preload="metadata" src="media/invitated_mono.mp4"></video><figcaption data-i="54">Invitation website, mobile</figcaption></figure>
 <figure><video aria-label="Paper envelope opening to reveal a card" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="media/envelope.mp4"></video><figcaption data-i="55">Envelope invitation, EN and UZ</figcaption></figure>
@@ -178,6 +276,8 @@ figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 </div>
 </section>
 </div>
+</main>
+<script>document.querySelectorAll('figure').forEach(f=>{const m=f.querySelector(':scope>video,:scope>img');if(!m)return;const w=document.createElement('div');w.className='mw';m.parentNode.insertBefore(w,m);w.appendChild(m)});</script>
 <style>
 .foot{background:var(--ink);color:var(--bg);padding:64px 0}
 .foot h2{font-size:clamp(34px,5vw,52px);font-weight:600;margin-bottom:20px}
@@ -187,7 +287,7 @@ figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 <footer class="foot" id="contact">
 <div class="w">
 <h2 data-i="62">Happy to collaborate.</h2>
-<div class="contact"><a class="tg" href="https://t.me/mhsm_ft" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Telegram</a>
+<div class="contact"><a class="tg" href="https://t.me/mhsm_ft" rel="noopener" target="_blank"><svg aria-hidden="true" height="15" viewbox="0 0 24 24" width="15"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z" fill="currentColor"></path></svg>Telegram</a>
 <a href="mailto:makhsum.yunusov@gmail.com">makhsum.yunusov@gmail.com</a>
 <span>+998 95 030 07 50</span>
 <span data-i="64">Tashkent, Uzbekistan</span>
@@ -195,7 +295,7 @@ figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 </div>
 </footer>
 <script>
-const T={en:{"0": "Product &amp; 3D", "1": "Ads", "2": "Fintech", "3": "Web", "4": "Invitations", "5": "Contact", "6": "Creative AI Designer", "7": "Product films, website hero loops and app motion, built from still frame to final cut with AI video, 3D and compositing. Based in Tashkent.", "8": "Product film &amp; 3D", "9": "Product films, renders and app motion.", "10": "Electric toothbrush brand", "11": "Agency project · 2026", "12": "The film at the top of this page: a camera move that dives into the brush head and through the bristles on a clean white field, ending on white to hand off to the next section of the site. Made with AI video from product renders, finish matched to the real brush. I also animated the app screens: face scan, teeth alignment and a video consultation.", "13": "Product render", "14": "Teeth scan", "15": "App: video consultation", "16": "App: face scan", "17": "App: alignment preview", "18": "App: face scan", "19": "Ads &amp; social video", "20": "Reels and short spots for brands, generated, rendered in 3D and edited.", "21": "Property lender, UK", "22": "Agency project · 2026", "23": "A crane stacks a London house storey by storey while a counter runs down to “approval in 10 days”. Two Blender pieces: a tiled wall and a bathroom wall where tiles flip to show the hook, the offer and the logo. Modelled, lit and rendered in Cycles, graded in DaVinci.", "24": "AI video, edit", "25": "Tile flip, Blender", "26": "Bathroom, Blender", "27": "Retail &amp; brand spots", "28": "Agency projects · 2026", "29": "A 15-second spot for an electronics retailer's one-day sale: a pile of old phones rings, the camera pushes in to the one new phone, then the frame blurs into the −70% offer (footage, sound design and edit). A daytime remake of a night-city suitcase reel with the brand's stickers landing on the case. And a reel for the agency itself: a climber hanging a banner off a skyscraper.", "30": "Retail sale spot, 15s", "31": "Suitcase reel", "32": "Agency brand reel", "33": "Fintech motion", "34": "Static key visuals for financial brands turned into short loops.", "35": "Cards, stats and logos", "36": "Agency projects · 2026", "37": "A card spinning out of a light portal and orbiting a dark globe, a stat card sliding over a field of partner cards, and a logo of chrome spheres that dissolve into water and reassemble.", "38": "Card from a portal", "39": "Cards around a globe", "40": "Stat slide for a carousel", "41": "Logo animation", "42": "Web design", "43": "Websites I designed and built.", "44": "Osborn", "45": "Personal concept · 2026", "46": "A founder website for a fictional tech magnate: editorial white layout, oversized portraits cut out on white, smooth scroll and reveal motion, an audio bar and a full numbers, values and ventures structure. I designed it, generated and retouched the imagery, and built the page. A darker first version in magenta and black came before it.", "47": "First version, full page", "48": "Final version, desktop scroll", "49": "Invitations", "50": "Wedding invitations: motion invitations to send in messengers, and invitation websites.", "51": "Invitated", "52": "Own studio · 2026", "53": "My own wedding invitation studio. The website opens on a night sky the guest flies through into a veil on a seaside terrace; the date unlocks when you hold its rosette, the day's programme draws itself along a vine, a map flies over Tashkent down to the venue, and a dress code, RSVP and countdown close it. Design, generated scenes, illustration and motion are mine; the site is built with Claude Code.", "54": "Invitation website, mobile", "55": "Envelope invitation, EN and UZ", "56": "Scroll invitation", "57": "Seashell invitation", "58": "Peacock invitation", "59": "Client project · 2026", "60": "A motion invitation for another studio: peacock feathers part into an ornate arch where the card text sits.", "61": "Peacock invitation", "62": "Happy to collaborate.", "64": "Tashkent, Uzbekistan"},ru:{"0": "Продукт и 3D", "1": "Реклама", "2": "Финтех", "3": "Сайты", "4": "Приглашения", "5": "Контакты", "6": "Creative AI Designer", "7": "Продуктовые ролики, hero-видео для сайтов и анимация приложений — от первого кадра до финального монтажа: AI-видео, 3D и композитинг. Ташкент.", "8": "Продуктовые ролики и 3D", "9": "Продуктовые ролики, рендеры и анимация приложений.", "10": "Бренд электрических зубных щёток", "11": "Проект агентства · 2026", "12": "Ролик в шапке этой страницы: камера ныряет в головку щётки и проходит сквозь щетину на чистом белом фоне, а в конце уходит в белое, чтобы перейти в следующий блок сайта. Сделано AI-видео на основе продуктовых рендеров, фактура подогнана под настоящую щётку. Также анимировал экраны приложения: скан лица, выравнивание зубов и видеоконсультацию.", "13": "Продуктовый рендер", "14": "Скан зубов", "15": "Приложение: видеоконсультация", "16": "Приложение: скан лица", "17": "Приложение: превью выравнивания", "18": "Приложение: скан лица", "19": "Реклама и соцсети", "20": "Рилсы и короткие ролики для брендов: генерация, 3D-рендер и монтаж.", "21": "Ипотечный кредитор, Великобритания", "22": "Проект агентства · 2026", "23": "Кран этаж за этажом собирает лондонский дом, а счётчик отсчитывает до «одобрения за 10 дней». Две работы в Blender: стена из плитки и стена ванной, где плитки переворачиваются и показывают хук, оффер и логотип. Моделинг, свет и рендер в Cycles, грейдинг в DaVinci.", "24": "AI-видео, монтаж", "25": "Переворот плитки, Blender", "26": "Ванная, Blender", "27": "Ритейл и брендовые ролики", "28": "Проекты агентства · 2026", "29": "15-секундный ролик для однодневной распродажи магазина электроники: звонит куча старых телефонов, камера наезжает на единственный новый, затем кадр размывается в оффер −70% (генерация, саунд-дизайн и монтаж). Дневной ремейк ночного ролика с чемоданом, на который прилетают стикеры бренда. И ролик для самого агентства: альпинист вешает баннер на небоскрёб.", "30": "Ролик распродажи, 15 с", "31": "Ролик с чемоданом", "32": "Ролик агентства", "33": "Финтех-анимация", "34": "Статичные ключевые визуалы финансовых брендов, превращённые в короткие лупы.", "35": "Карты, цифры и логотипы", "36": "Проекты агентства · 2026", "37": "Карта вылетает из светового портала и кружит вокруг тёмного глобуса, карточка с цифрой скользит над полем карточек партнёров, а логотип из хромовых шаров растворяется в воде и собирается обратно.", "38": "Карта из портала", "39": "Карты вокруг глобуса", "40": "Слайд с цифрой для карусели", "41": "Анимация логотипа", "42": "Веб-дизайн", "43": "Сайты, которые я спроектировал и сверстал.", "44": "Osborn", "45": "Личный концепт · 2026", "46": "Сайт основателя для вымышленного техномагната: белая редакционная вёрстка, крупные портреты на белом, плавный скролл и анимации появления, аудиоплеер и полная структура с цифрами, ценностями и проектами. Дизайн, генерация и ретушь изображений и вёрстка — мои. До него была тёмная первая версия в мадженте и чёрном.", "47": "Первая версия, вся страница", "48": "Финальная версия, скролл на десктопе", "49": "Приглашения", "50": "Свадебные приглашения: анимированные приглашения для мессенджеров и сайты-приглашения.", "51": "Invitated", "52": "Собственная студия · 2026", "53": "Моя студия свадебных приглашений. Сайт открывается ночным небом, сквозь которое гость пролетает к фате на террасе у моря; дата открывается, если зажать розетку, программа дня рисуется вдоль лозы, карта пролетает над Ташкентом к месту торжества, а в конце дресс-код, RSVP и обратный отсчёт. Дизайн, сгенерированные сцены, иллюстрации и анимация — мои; сайт собран с Claude Code.", "54": "Сайт-приглашение, мобильная версия", "55": "Приглашение-конверт, EN и UZ", "56": "Приглашение-свиток", "57": "Приглашение-ракушка", "58": "Приглашение с павлином", "59": "Клиентский проект · 2026", "60": "Анимированное приглашение для другой студии: перья павлина расходятся в резную арку, где стоит текст приглашения.", "61": "Приглашение с павлином", "62": "Буду рад сотрудничеству.", "64": "Ташкент, Узбекистан"},uz:{"0": "Mahsulot va 3D", "1": "Reklama", "2": "Fintex", "3": "Saytlar", "4": "Taklifnomalar", "5": "Aloqa", "6": "Creative AI Designer", "7": "Mahsulot roliklari, saytlar uchun hero-videolar va ilova animatsiyalari — birinchi kadrdan yakuniy montajgacha: AI-video, 3D va kompozitsiya. Toshkent.", "8": "Mahsulot roliklari va 3D", "9": "Mahsulot roliklari, renderlar va ilova animatsiyasi.", "10": "Elektr tish cho‘tkalari brendi", "11": "Agentlik loyihasi · 2026", "12": "Ushbu sahifa boshidagi rolik: kamera toza oq fonda cho‘tka boshchasiga sho‘ng‘iydi va tuklar orasidan o‘tadi, oxirida saytning keyingi bo‘limiga o‘tish uchun oq rangga chiqadi. Mahsulot renderlari asosida AI-video bilan yaratilgan, tekstura haqiqiy cho‘tkaga moslangan. Ilova ekranlarini ham animatsiya qildim: yuz skani, tishlarni tekislash va videokonsultatsiya.", "13": "Mahsulot renderi", "14": "Tish skani", "15": "Ilova: videokonsultatsiya", "16": "Ilova: yuz skani", "17": "Ilova: tekislash ko‘rinishi", "18": "Ilova: yuz skani", "19": "Reklama va ijtimoiy tarmoqlar", "20": "Brendlar uchun rilslar va qisqa roliklar: generatsiya, 3D-render va montaj.", "21": "Ipoteka kreditori, Buyuk Britaniya", "22": "Agentlik loyihasi · 2026", "23": "Kran London uyini qavatma-qavat yig‘adi, hisoblagich esa «10 kunda tasdiqlash»gacha sanaydi. Blenderda ikkita ish: kafel devor va hammom devori, unda plitkalar aylanib, xuk, taklif va logotipni ko‘rsatadi. Modellashtirish, yorug‘lik va render Cycles’da, rang tuzatish DaVinci’da.", "24": "AI-video, montaj", "25": "Plitka aylanishi, Blender", "26": "Hammom, Blender", "27": "Riteyl va brend roliklari", "28": "Agentlik loyihalari · 2026", "29": "Elektronika do‘konining bir kunlik chegirmasi uchun 15 soniyalik rolik: eski telefonlar uyumi jiringlaydi, kamera yagona yangi telefonga yaqinlashadi, so‘ng kadr −70% taklifiga xiralashadi (generatsiya, ovoz dizayni va montaj). Tungi chamadon rolikining kunduzgi remeyki — chamadonga brend stikerlari yopishadi. Va agentlikning o‘zi uchun rolik: alpinist osmono‘par binoga banner osadi.", "30": "Chegirma roligi, 15 s", "31": "Chamadon roligi", "32": "Agentlik roligi", "33": "Fintex animatsiyasi", "34": "Moliyaviy brendlarning statik vizuallari qisqa luplarga aylantirildi.", "35": "Kartalar, raqamlar va logotiplar", "36": "Agentlik loyihalari · 2026", "37": "Karta yorug‘lik portalidan uchib chiqib, qorong‘i globus atrofida aylanadi; raqamli karta hamkorlar kartalari ustidan sirpanadi; xrom sharlardan iborat logotip suvga eriydi va qayta yig‘iladi.", "38": "Portaldan karta", "39": "Globus atrofidagi kartalar", "40": "Karusel uchun raqamli slayd", "41": "Logotip animatsiyasi", "42": "Veb-dizayn", "43": "Men loyihalab, yig‘gan saytlar.", "44": "Osborn", "45": "Shaxsiy konsept · 2026", "46": "Xayoliy texnomagnat uchun asoschi sayti: oq tahririy maket, oq fondagi yirik portretlar, silliq skroll va paydo bo‘lish animatsiyalari, audiopleer hamda raqamlar, qadriyatlar va loyihalar tuzilmasi. Dizayn, rasmlarni generatsiya va retush qilish hamda sahifani yig‘ish — meniki. Undan oldin magenta va qora rangdagi to‘q birinchi versiya bo‘lgan.", "47": "Birinchi versiya, to‘liq sahifa", "48": "Yakuniy versiya, desktopda skroll", "49": "Taklifnomalar", "50": "To‘y taklifnomalari: messenjerlar uchun animatsion taklifnomalar va taklifnoma-saytlar.", "51": "Invitated", "52": "Shaxsiy studiya · 2026", "53": "To‘y taklifnomalari bo‘yicha o‘z studiyam. Sayt tungi osmon bilan ochiladi, mehmon u orqali dengiz bo‘yidagi terrasadagi fataga uchib boradi; sana rozetkani bosib turganda ochiladi, kun dasturi tok novdasi bo‘ylab chiziladi, xarita Toshkent ustidan to‘yxonagacha uchadi, oxirida dress-kod, RSVP va teskari sanoq. Dizayn, generatsiya qilingan sahnalar, illyustratsiya va animatsiya — meniki; sayt Claude Code bilan yig‘ilgan.", "54": "Taklifnoma-sayt, mobil", "55": "Konvert-taklifnoma, EN va UZ", "56": "O‘ram-taklifnoma", "57": "Chig‘anoq-taklifnoma", "58": "Tovus taklifnomasi", "59": "Mijoz loyihasi · 2026", "60": "Boshqa studiya uchun animatsion taklifnoma: tovus patlari ochilib, taklifnoma matni joylashgan naqshli ravoqqa aylanadi.", "61": "Tovus taklifnomasi", "62": "Hamkorlikdan xursand bo‘laman.", "64": "Toshkent, O‘zbekiston"}};
+const T={en:{"0": "Product &amp; 3D", "1": "Ads", "2": "Fintech", "3": "Web", "4": "Invitations", "5": "Contact", "6": "Creative AI Designer", "7": "Product films, website hero loops and app motion, built from still frame to final cut with AI video, 3D and compositing. Based in Tashkent.", "8": "Product film &amp; 3D", "9": "Product films, renders and app motion.", "10": "Electric toothbrush brand", "11": "Agency project · 2026", "12": "A product film: a camera move that dives into the brush head and through the bristles on a clean white field, ending on white to hand off to the next section of the client's site. Made with AI video from product renders, finish matched to the real brush. I also animated the app's face-scan screens and made short product motion clips.", "13": "Product render", "14": "Teeth scan", "15": "Film: close-up", "16": "App: face scan", "17": "Product motion", "18": "App: face scan", "19": "Ads &amp; social video", "20": "Reels and short spots for brands, generated, rendered in 3D and edited.", "21": "Property lender, UK", "22": "Agency project · 2026", "23": "A crane stacks a London house storey by storey while a counter runs down to “approval in 10 days”. Two Blender pieces: a tiled wall and a bathroom wall where tiles flip to show the hook, the offer and the logo. Modelled, lit and rendered in Cycles, graded in DaVinci.", "24": "AI video, edit", "25": "Tile flip, Blender", "26": "Bathroom, Blender", "27": "Retail &amp; brand spots", "28": "Agency projects · 2026", "29": "A 15-second spot for an electronics retailer's one-day sale: a pile of old phones rings, the camera pushes in to the one new phone, then the frame blurs into the −70% offer (footage, sound design and edit). A daytime remake of a night-city suitcase reel with the brand's stickers landing on the case. And a reel for the agency itself: a climber hanging a banner off a skyscraper.", "30": "Retail sale spot, 15s", "31": "Suitcase reel", "32": "Agency brand reel", "33": "Fintech motion", "34": "Static key visuals for financial brands turned into short loops.", "35": "Cards, stats and logos", "36": "Agency projects · 2026", "37": "A card spinning out of a light portal and orbiting a dark globe, a stat card sliding over a field of partner cards, and a logo of chrome spheres that dissolve into water and reassemble.", "38": "Card from a portal", "39": "Cards around a globe", "40": "Stat slide for a carousel", "41": "Logo animation", "42": "Web design", "43": "Websites I designed and built.", "44": "Osborn", "45": "Personal concept · 2026", "46": "A founder website for a fictional tech magnate: editorial white layout, oversized portraits cut out on white, smooth scroll and reveal motion, an audio bar and a full numbers, values and ventures structure. I designed it, generated and retouched the imagery, and built the page.", "47": "First version, full page", "48": "Final version, desktop scroll", "49": "Invitations", "50": "Wedding invitations: motion invitations to send in messengers, and invitation websites.", "51": "Invitated", "52": "Own studio · 2026", "53": "My own wedding invitation studio. The website opens on a night sky the guest flies through into a veil on a seaside terrace; the date unlocks when you hold its rosette, the day's programme draws itself along a vine, a map flies over Tashkent down to the venue, and a dress code, RSVP and countdown close it. Design, generated scenes, illustration and motion are mine; the site is built with Claude Code.", "54": "Invitation website, mobile", "55": "Envelope invitation, EN and UZ", "56": "Scroll invitation", "57": "Seashell invitation", "58": "Peacock invitation", "59": "Client project · 2026", "60": "A motion invitation for another studio: peacock feathers part into an ornate arch where the card text sits.", "61": "Peacock invitation", "62": "Happy to collaborate.", "64": "Tashkent, Uzbekistan", "65": "Product film"},ru:{"0": "Продукт и 3D", "1": "Реклама", "2": "Финтех", "3": "Сайты", "4": "Приглашения", "5": "Контакты", "6": "Creative AI Designer", "7": "Продуктовые ролики, hero-видео для сайтов и анимация приложений — от первого кадра до финального монтажа: AI-видео, 3D и композитинг. Ташкент.", "8": "Продуктовые ролики и 3D", "9": "Продуктовые ролики, рендеры и анимация приложений.", "10": "Бренд электрических зубных щёток", "11": "Проект агентства · 2026", "12": "Продуктовый ролик: камера ныряет в головку щётки и проходит сквозь щетину на чистом белом фоне, а в конце уходит в белое, чтобы перейти в следующий блок сайта клиента. Сделано AI-видео на основе продуктовых рендеров, фактура подогнана под настоящую щётку. Также анимировал экраны приложения со сканом лица и сделал короткие ролики с продуктом.", "13": "Продуктовый рендер", "14": "Скан зубов", "15": "Ролик: крупный план", "16": "Приложение: скан лица", "17": "Продукт в движении", "18": "Приложение: скан лица", "19": "Реклама и соцсети", "20": "Рилсы и короткие ролики для брендов: генерация, 3D-рендер и монтаж.", "21": "Ипотечный кредитор, Великобритания", "22": "Проект агентства · 2026", "23": "Кран этаж за этажом собирает лондонский дом, а счётчик отсчитывает до «одобрения за 10 дней». Две работы в Blender: стена из плитки и стена ванной, где плитки переворачиваются и показывают хук, оффер и логотип. Моделинг, свет и рендер в Cycles, грейдинг в DaVinci.", "24": "AI-видео, монтаж", "25": "Переворот плитки, Blender", "26": "Ванная, Blender", "27": "Ритейл и брендовые ролики", "28": "Проекты агентства · 2026", "29": "15-секундный ролик для однодневной распродажи магазина электроники: звонит куча старых телефонов, камера наезжает на единственный новый, затем кадр размывается в оффер −70% (генерация, саунд-дизайн и монтаж). Дневной ремейк ночного ролика с чемоданом, на который прилетают стикеры бренда. И ролик для самого агентства: альпинист вешает баннер на небоскрёб.", "30": "Ролик распродажи, 15 с", "31": "Ролик с чемоданом", "32": "Ролик агентства", "33": "Финтех-анимация", "34": "Статичные ключевые визуалы финансовых брендов, превращённые в короткие лупы.", "35": "Карты, цифры и логотипы", "36": "Проекты агентства · 2026", "37": "Карта вылетает из светового портала и кружит вокруг тёмного глобуса, карточка с цифрой скользит над полем карточек партнёров, а логотип из хромовых шаров растворяется в воде и собирается обратно.", "38": "Карта из портала", "39": "Карты вокруг глобуса", "40": "Слайд с цифрой для карусели", "41": "Анимация логотипа", "42": "Веб-дизайн", "43": "Сайты, которые я спроектировал и сверстал.", "44": "Osborn", "45": "Личный концепт · 2026", "46": "Сайт основателя для вымышленного техномагната: белая редакционная вёрстка, крупные портреты на белом, плавный скролл и анимации появления, аудиоплеер и полная структура с цифрами, ценностями и проектами. Дизайн, генерация и ретушь изображений и вёрстка — мои.", "47": "Первая версия, вся страница", "48": "Финальная версия, скролл на десктопе", "49": "Приглашения", "50": "Свадебные приглашения: анимированные приглашения для мессенджеров и сайты-приглашения.", "51": "Invitated", "52": "Собственная студия · 2026", "53": "Моя студия свадебных приглашений. Сайт открывается ночным небом, сквозь которое гость пролетает к фате на террасе у моря; дата открывается, если зажать розетку, программа дня рисуется вдоль лозы, карта пролетает над Ташкентом к месту торжества, а в конце дресс-код, RSVP и обратный отсчёт. Дизайн, сгенерированные сцены, иллюстрации и анимация — мои; сайт собран с Claude Code.", "54": "Сайт-приглашение, мобильная версия", "55": "Приглашение-конверт, EN и UZ", "56": "Приглашение-свиток", "57": "Приглашение-ракушка", "58": "Приглашение с павлином", "59": "Клиентский проект · 2026", "60": "Анимированное приглашение для другой студии: перья павлина расходятся в резную арку, где стоит текст приглашения.", "61": "Приглашение с павлином", "62": "Буду рад сотрудничеству.", "64": "Ташкент, Узбекистан", "65": "Продуктовый ролик"},uz:{"0": "Mahsulot va 3D", "1": "Reklama", "2": "Fintex", "3": "Saytlar", "4": "Taklifnomalar", "5": "Aloqa", "6": "Creative AI Designer", "7": "Mahsulot roliklari, saytlar uchun hero-videolar va ilova animatsiyalari — birinchi kadrdan yakuniy montajgacha: AI-video, 3D va kompozitsiya. Toshkent.", "8": "Mahsulot roliklari va 3D", "9": "Mahsulot roliklari, renderlar va ilova animatsiyasi.", "10": "Elektr tish cho‘tkalari brendi", "11": "Agentlik loyihasi · 2026", "12": "Mahsulot roligi: kamera toza oq fonda cho‘tka boshchasiga sho‘ng‘iydi va tuklar orasidan o‘tadi, oxirida mijoz saytining keyingi bo‘limiga o‘tish uchun oq rangga chiqadi. Mahsulot renderlari asosida AI-video bilan yaratilgan, tekstura haqiqiy cho‘tkaga moslangan. Yuz skani ilova ekranlarini ham animatsiya qildim va mahsulot bilan qisqa roliklar tayyorladim.", "13": "Mahsulot renderi", "14": "Tish skani", "15": "Rolik: yaqin plan", "16": "Ilova: yuz skani", "17": "Mahsulot harakatda", "18": "Ilova: yuz skani", "19": "Reklama va ijtimoiy tarmoqlar", "20": "Brendlar uchun rilslar va qisqa roliklar: generatsiya, 3D-render va montaj.", "21": "Ipoteka kreditori, Buyuk Britaniya", "22": "Agentlik loyihasi · 2026", "23": "Kran London uyini qavatma-qavat yig‘adi, hisoblagich esa «10 kunda tasdiqlash»gacha sanaydi. Blenderda ikkita ish: kafel devor va hammom devori, unda plitkalar aylanib, xuk, taklif va logotipni ko‘rsatadi. Modellashtirish, yorug‘lik va render Cycles’da, rang tuzatish DaVinci’da.", "24": "AI-video, montaj", "25": "Plitka aylanishi, Blender", "26": "Hammom, Blender", "27": "Riteyl va brend roliklari", "28": "Agentlik loyihalari · 2026", "29": "Elektronika do‘konining bir kunlik chegirmasi uchun 15 soniyalik rolik: eski telefonlar uyumi jiringlaydi, kamera yagona yangi telefonga yaqinlashadi, so‘ng kadr −70% taklifiga xiralashadi (generatsiya, ovoz dizayni va montaj). Tungi chamadon rolikining kunduzgi remeyki — chamadonga brend stikerlari yopishadi. Va agentlikning o‘zi uchun rolik: alpinist osmono‘par binoga banner osadi.", "30": "Chegirma roligi, 15 s", "31": "Chamadon roligi", "32": "Agentlik roligi", "33": "Fintex animatsiyasi", "34": "Moliyaviy brendlarning statik vizuallari qisqa luplarga aylantirildi.", "35": "Kartalar, raqamlar va logotiplar", "36": "Agentlik loyihalari · 2026", "37": "Karta yorug‘lik portalidan uchib chiqib, qorong‘i globus atrofida aylanadi; raqamli karta hamkorlar kartalari ustidan sirpanadi; xrom sharlardan iborat logotip suvga eriydi va qayta yig‘iladi.", "38": "Portaldan karta", "39": "Globus atrofidagi kartalar", "40": "Karusel uchun raqamli slayd", "41": "Logotip animatsiyasi", "42": "Veb-dizayn", "43": "Men loyihalab, yig‘gan saytlar.", "44": "Osborn", "45": "Shaxsiy konsept · 2026", "46": "Xayoliy texnomagnat uchun asoschi sayti: oq tahririy maket, oq fondagi yirik portretlar, silliq skroll va paydo bo‘lish animatsiyalari, audiopleer hamda raqamlar, qadriyatlar va loyihalar tuzilmasi. Dizayn, rasmlarni generatsiya va retush qilish hamda sahifani yig‘ish — meniki.", "47": "Birinchi versiya, to‘liq sahifa", "48": "Yakuniy versiya, desktopda skroll", "49": "Taklifnomalar", "50": "To‘y taklifnomalari: messenjerlar uchun animatsion taklifnomalar va taklifnoma-saytlar.", "51": "Invitated", "52": "Shaxsiy studiya · 2026", "53": "To‘y taklifnomalari bo‘yicha o‘z studiyam. Sayt tungi osmon bilan ochiladi, mehmon u orqali dengiz bo‘yidagi terrasadagi fataga uchib boradi; sana rozetkani bosib turganda ochiladi, kun dasturi tok novdasi bo‘ylab chiziladi, xarita Toshkent ustidan to‘yxonagacha uchadi, oxirida dress-kod, RSVP va teskari sanoq. Dizayn, generatsiya qilingan sahnalar, illyustratsiya va animatsiya — meniki; sayt Claude Code bilan yig‘ilgan.", "54": "Taklifnoma-sayt, mobil", "55": "Konvert-taklifnoma, EN va UZ", "56": "O‘ram-taklifnoma", "57": "Chig‘anoq-taklifnoma", "58": "Tovus taklifnomasi", "59": "Mijoz loyihasi · 2026", "60": "Boshqa studiya uchun animatsion taklifnoma: tovus patlari ochilib, taklifnoma matni joylashgan naqshli ravoqqa aylanadi.", "61": "Tovus taklifnomasi", "62": "Hamkorlikdan xursand bo‘laman.", "64": "Toshkent, O‘zbekiston", "65": "Mahsulot roligi"}};
 function setLang(l){if(!T[l])l='en';document.documentElement.lang=l;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i]??T.en[e.dataset.i];if(v!=null)e.innerHTML=v});
  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
@@ -204,18 +304,96 @@ document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.da
 let L='en';try{L=localStorage.getItem('lang')||''}catch(e){}
 if(!L){const n=(navigator.language||'').slice(0,2);L=n==='ru'?'ru':n==='uz'?'uz':'en'}
 setLang(L);
-/* smooth scroll */
-(function(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches)return;
- let target=scrollY,cur=scrollY,raf=0;
- const max=()=>document.documentElement.scrollHeight-innerHeight;
- function tick(){cur+=(target-cur)*0.09;if(Math.abs(target-cur)<0.5)cur=target;window.scrollTo(0,cur);raf=cur!==target?requestAnimationFrame(tick):0}
- function go(t){target=Math.max(0,Math.min(max(),t));if(!raf)raf=requestAnimationFrame(tick)}
- addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();if(!raf){target=cur=scrollY}
-  go(target+e.deltaY*(e.deltaMode===1?40:1))},{passive:false});
- addEventListener('scroll',()=>{if(!raf){target=cur=scrollY}},{passive:true});
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();cur=scrollY;go(el.getBoundingClientRect().top+scrollY-24)}));
-})();
+/* native smooth anchors */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();el.scrollIntoView({behavior:'smooth'})}));
 </script>
-</body>
+<script>
+(function(){const pre=document.querySelector('.pre');if(!pre||matchMedia('(prefers-reduced-motion: reduce)').matches){pre&&pre.remove();return}
+document.body.classList.add('loading');
+{const im=new Image();im.onload=im.onerror=()=>pre.classList.add('ready');im.src='media/pre_statue.webp';if(im.complete)pre.classList.add('ready')}
+const bar=pre.querySelector('.pre-bar b'),num=pre.querySelector('.pre-num');
+let ready=false,p=0;const t0=performance.now(),MIN=1400,MAX=5000;
+const v=document.querySelector('.hero video');
+function ok(){ready=true}
+addEventListener('load',ok);if(v){v.addEventListener('canplaythrough',ok,{once:true})}
+setTimeout(ok,MAX);
+(function tick(now){const el=now-t0;const target=ready&&el>MIN?100:Math.min(90,el/MAX*100+el/MIN*40);
+p+=(target-p)*0.12;if(target===100&&p>99.4)p=100;
+bar.style.transform='scaleX('+(p/100)+')';num.textContent=Math.round(p);
+if(p<100)requestAnimationFrame(tick);else setTimeout(()=>window.__preChoose&&window.__preChoose(),250)})(t0);
+})();</script><script>
+(function(){const nb=document.querySelector('.navbar');if(!nb)return;let last=scrollY,acc=0;
+addEventListener('scroll',()=>{const y=scrollY,d=y-last;last=y;
+ if(y<120){nb.classList.remove('hide');acc=0;return}
+ acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;
+ if(acc>12)nb.classList.add('hide');else if(acc<-12)nb.classList.remove('hide');},{passive:true});
+document.querySelectorAll('.navbar a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>nb.classList.add('hide'),50)));
+})();</script><script>
+(function(){
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const foot=document.querySelector('.foot'),wrap=document.querySelector('.page-wrap'),prog=document.querySelector('.ux-progress');
+/* footer: uncover + circle */
+function fu(){const b=wrap.getBoundingClientRect().bottom,vh=innerHeight;
+ if(b<vh-40){foot.classList.add('open');document.body.classList.add('foot-on')}else if(b>=vh-1){foot.classList.remove('open');document.body.classList.remove('foot-on')}
+ const max=document.documentElement.scrollHeight-vh;prog.style.transform='scaleX('+(max>0?scrollY/max:0)+')';}
+let fq=false;addEventListener('scroll',()=>{if(!fq){fq=true;requestAnimationFrame(()=>{fq=false;fu()})}},{passive:true});addEventListener('resize',fu);fu();
+if(red)return;
+/* reveal */
+const sel=[['.chead h2','rv-h'],['.chead p','rv'],['.phead h3','rv-h'],['.phead .meta','rv'],['.phead p','rv'],['.links','rv'],['figure','rv'],['.hero h1','rv-h'],['.hero .role','rv'],['.hero .lede','rv'],['.hero .contact','rv'],['.hero video','rv'],['.foot h2','rv-h'],['.foot .contact','rv']];
+const els=[];sel.forEach(([q,c])=>document.querySelectorAll(q).forEach(e=>{e.classList.add(c);els.push(e)}));
+document.querySelectorAll('.grid3,.phones,.grid2').forEach(g=>[...g.children].forEach((f,i)=>f.style.setProperty('--d',(i%4)*0.09+'s')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e));
+const reF=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{});
+/* footer content shows when circle opens */
+new MutationObserver(()=>{if(foot.classList.contains('open'))setTimeout(()=>foot.querySelectorAll('.rv,.rv-h').forEach(e=>e.classList.add('in')),350);else foot.querySelectorAll('.rv,.rv-h').forEach(e=>e.classList.remove('in'))}).observe(foot,{attributes:true,attributeFilter:['class']});
+foot.querySelectorAll('.rv,.rv-h').forEach(e=>io.unobserve(e));
+/* nav current section */
+const links=[...document.querySelectorAll('.top nav a[href^="#"]')];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id],footer[id]').forEach(s=>secIO.observe(s));
+/* cursor */
+if(matchMedia('(pointer:fine)').matches){const c=document.querySelector('.ux-cursor');let x=-100,y=-100,cx=x,cy=y;
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c.classList.add('on')},{passive:true});
+ document.addEventListener('mouseleave',()=>c.classList.remove('on'));
+ let run=false;function t(){cx+=(x-cx)*0.25;cy+=(y-cy)*0.25;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(Math.abs(x-cx)+Math.abs(y-cy)>0.3)requestAnimationFrame(t);else run=false}
+ addEventListener('mousemove',()=>{if(!run){run=true;requestAnimationFrame(t)}},{passive:true});
+ document.querySelectorAll('figure').forEach(f=>{f.addEventListener('mouseenter',()=>{c.classList.add('big')});f.addEventListener('mouseleave',()=>{c.classList.remove('big')})});
+ document.querySelectorAll('a,button').forEach(a=>{a.addEventListener('mouseenter',()=>c.classList.add('link'));a.addEventListener('mouseleave',()=>c.classList.remove('link'))});
+ /* magnetic */
+ document.querySelectorAll('.tg,.langs button,.links a').forEach(m=>{m.classList.add('mag');
+  m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.25}px,${(e.clientY-r.top-r.height/2)*0.35}px)`});
+  m.addEventListener('mouseleave',()=>m.style.transform='')});
+}
+})();</script><script>
+(function(){const vids=[...document.querySelectorAll('video')];
+vids.forEach(v=>{v.removeAttribute('autoplay');v.preload='none';v.muted=true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';const pr=v.play();if(pr)pr.catch(()=>{})}else{v.pause()}}),{rootMargin:'200px 0px'});
+vids.forEach(v=>io.observe(v));})();</script><script>
+/* gentle footer auto-complete */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const wrap=document.querySelector('.page-wrap'),foot=document.querySelector('.foot');if(!wrap||!foot)return;
+let lastY=scrollY,dir=0,tmr=0,anim=0,busy=false;
+function cancel(){if(anim){cancelAnimationFrame(anim);anim=0;busy=false}}
+['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,cancel,{passive:true}));
+function settle(){if(busy)return;const vh=innerHeight,fh=foot.offsetHeight,b=wrap.getBoundingClientRect().bottom;
+ const p=(vh-b)/fh; if(dir>0&&p>0.18&&p<0.97){const from=scrollY,to=document.documentElement.scrollHeight-vh,dist=to-from,dur=Math.min(900,420+dist*0.8),t0=performance.now();busy=true;
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);scrollTo(0,from+dist*e);if(k<1)anim=requestAnimationFrame(step);else{anim=0;busy=false}})(t0)}}
+addEventListener('scroll',()=>{const y=scrollY;if(!busy){dir=Math.sign(y-lastY)||dir}lastY=y;clearTimeout(tmr);tmr=setTimeout(settle,170)},{passive:true});
+})();</script><script>
+(function(){const pre=document.querySelector('.pre'),a=document.getElementById('bgm'),btn=document.querySelector('.music');
+const eq=btn.querySelector('.eq'),lab=btn.querySelector('.mlabel');let raf=0,playing=false;
+const L={en:['Enter with sound','Without sound','Sound on','Sound off'],ru:['Войти со звуком','Без звука','Звук вкл','Звук выкл'],uz:['Ovoz bilan kirish','Ovozsiz','Ovoz yoniq','Ovoz o‘chiq']};
+function lang(){return L[document.documentElement.lang]||L.en}
+function texts(){const t=lang();const on=pre&&pre.querySelector('[data-t=on]'),off=pre&&pre.querySelector('[data-t=off]');if(on)on.textContent=t[0];if(off)off.textContent=t[1];lab.textContent=playing?t[2]:t[3]}
+texts();document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setTimeout(texts,0)));
+function fade(to,ms){cancelAnimationFrame(raf);const from=a.volume,t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/ms);a.volume=from+(to-from)*(k*k*(3-2*k));if(k<1)raf=requestAnimationFrame(st);else if(to===0)a.pause()})(t0)}
+function on(){a.volume=0;const p=a.play();if(p)p.then(()=>fade(.55,1800)).catch(()=>{});playing=true;eq.classList.remove('flat');texts()}
+function off(){fade(0,700);playing=false;eq.classList.add('flat');texts()}
+btn.addEventListener('click',()=>playing?off():on());
+function exit(){pre.classList.remove('choosing');pre.classList.add('done');document.body.classList.remove('loading');setTimeout(()=>btn.classList.add('show'),700);setTimeout(()=>pre.remove(),1300)}
+window.__preChoose=function(){if(!pre)return;pre.classList.add('choosing');const b=pre.querySelector('.pre-choose .on');setTimeout(()=>b&&b.focus({preventScroll:true}),300)};
+if(pre){pre.querySelector('.pre-choose .on').addEventListener('click',()=>{on();exit()});pre.querySelector('.pre-choose .off').addEventListener('click',exit);}
+else btn.classList.add('show');
+})();</script></body>
 </html>
