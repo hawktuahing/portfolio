@@ -1,404 +1,651 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<link rel="preload" as="image" href="media/pre_statue.webp" fetchpriority="high"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Makhsum Yunusov — Portfolio</title>
-<meta content="A one-page design portfolio for a creative AI designer. Visitors scroll through looping product films, website hero videos, 3D-style renders and app motion pieces, each with a short case note. Dark graphite editorial layout with large type, full-width video and a marble statue preloader, in English, Russian and Uzbek, similar to a studio showreel page or Behance profile." name="claude:search"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makhsum Yunusov — Portfolio concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/pre_statue.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#232323;--ink:#ece9e3;--mute:#a3a19c;--line:#383838;--card:#2d2d2d;--acc:#a3c8ff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
-a{color:inherit}a:hover{color:var(--acc)}
-.w{max-width:1240px;margin:0 auto;padding:0 24px}
-video,img{display:block;width:100%;height:auto;border-radius:6px;background:var(--card)}
-html{scroll-padding-top:24px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>.top{flex-wrap:wrap}.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:2px}
-.langs button{font:500 12px Inter,sans-serif;color:var(--mute);background:none;border:0;border-radius:99px;padding:4px 9px;cursor:pointer}
-.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(min-width:601px){.top nav{margin-left:auto}}
-@media(max-width:600px){.langs{position:absolute;top:18px;right:24px}.top{position:relative}}</style><style>
-.chead h2::before{content:attr(data-n);display:block;font:600 14px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--acc);margin-bottom:14px}
-.phead .meta::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
-.top nav a:hover,.foot a{color:var(--acc)}
-.contact a{text-decoration-color:var(--acc);text-underline-offset:3px}
-.langs button[aria-pressed=true]{background:var(--acc)!important;color:#141414!important}
-.case{border-top-color:var(--line)}
-.role{color:var(--acc)}
-</style>
-<style>
-.tg{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#141414!important;text-decoration:none;border-radius:99px;padding:3px 12px 3px 10px;font-weight:500;order:-1}
-.tg:hover{filter:brightness(1.1)}
-.contact{align-items:center}
-</style>
-<style>
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.links a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;text-decoration:none;color:var(--ink)}
-.links a:hover{border-color:var(--acc);color:var(--acc)}
-</style>
-<style>
-.navbar{position:sticky;top:0;z-index:40;transition:transform .45s cubic-bezier(.2,.8,.2,1);will-change:transform;background:rgba(35,35,35,.94)}
-html{scroll-padding-top:84px}
-.navbar.hide{transform:translateY(-100%)}
-.pre{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:hidden;transition:background-color .9s ease .25s}
-.pre-half{position:absolute;inset:0;background:url(media/pre_statue.webp) 50% 42%/auto 88vh no-repeat;opacity:0;transition:transform 1.2s cubic-bezier(.76,0,.24,1),opacity 1.2s ease}
-.pre-half{--mx:linear-gradient(90deg,transparent calc(50vw - 35vh),#000 calc(50vw - 18vh),#000 calc(50vw + 18vh),transparent calc(50vw + 35vh));--my:linear-gradient(180deg,#000 72%,transparent 93%);-webkit-mask-image:var(--mx),var(--my);-webkit-mask-composite:source-in;mask-image:var(--mx),var(--my);mask-composite:intersect}
+:root{--df:Anton,Oswald,sans-serif;--bg:#f1ede3;--ink:#1a1a17;--mute:#77736a;--line:#d8d2c4;--acc:#2e6b55;--card:#fbf9f4;--on:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow-x:clip}
+img,video,a{-webkit-user-drag:none}
+.w{max-width:1440px;margin:0 auto;padding:0 32px}
+.mono{font:500 11px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.logo{font:400 20px/1 var(--df);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.lbl{white-space:nowrap;font:400 26px/1 var(--df);text-transform:uppercase;color:var(--acc)}
+.see{font:400 20px/1 var(--df);text-transform:uppercase;color:var(--ink);text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+.see::before{content:"[ ";color:var(--acc);font-family:Inter;font-weight:300}.see::after{content:" ]";color:var(--acc);font-family:Inter;font-weight:300}
+.brush{position:relative;display:inline-block;color:var(--on);padding:4px 26px 4px 22px;isolation:isolate;font:400 17px/1 var(--df);text-transform:uppercase}
+.brush::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:polygon(1% 22%,6% 6%,30% 12%,55% 2%,82% 10%,94% 0,100% 30%,96% 48%,100% 62%,92% 72%,98% 96%,70% 88%,45% 100%,20% 92%,3% 98%,0 60%)}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 32px;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.nav.hide{transform:translateY(-110%)}
+.nav .l,.nav .r{display:flex;gap:18px}.nav .r{justify-content:flex-end}
+.nav button,.nav a{all:unset;cursor:pointer}
+.nav .on{color:var(--acc)}
+.burger b{color:var(--acc);font-weight:500;margin-left:6px}
+.nav .mbtn{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px 10px 14px;margin:-6px 0;border:1px solid var(--ink);border-radius:99px;cursor:pointer;transition:background .3s,color .3s}
+.nav .mbtn:hover{background:var(--ink);color:var(--bg)}
+.nav .mbtn .bars{display:inline-grid;gap:4px;width:16px}.nav .mbtn .bars i{display:block;height:1.5px;background:currentColor;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nav .mbtn:hover .bars i:first-child{transform:translateX(3px)}.nav .mbtn:hover .bars i:last-child{transform:translateX(-3px)}
+.roll{display:inline-flex;overflow:hidden;vertical-align:top}
+.roll .ch{display:inline-block;position:relative;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.roll .ch::after{content:attr(data-c);position:absolute;left:0;top:100%}
+.rl:hover .roll .ch{transform:translateY(-100%)}
+.view{display:none;min-height:100vh;padding-top:64px}.view.on{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:end;padding:40px 0 70px}
+.hero h1{font:400 clamp(72px,12vw,190px)/.86 var(--df);text-transform:uppercase;margin:0}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero h1{position:relative}#hbr{position:absolute;background:var(--ink);pointer-events:none}#hI{color:transparent}
+.hero h1 .l1,.hero h1 .l2{display:block;white-space:nowrap}.hero h1 .l2{position:relative}
+.hero .meta{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.hero .me{position:relative}.hero .me img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(1)}
+.tagw{position:absolute;left:10px;bottom:10px;font:600 11px Inter,sans-serif;color:#fff;border:1.5px solid #fff;border-radius:5px;padding:1px 6px;line-height:1.4}
+/* categories squeeze-flip */
+.cats{display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px;padding:30px 0 90px}
+.cats .info{display:flex;flex-direction:column;justify-content:space-between}
+.cats .top{display:flex;justify-content:space-between;align-items:baseline}
+.cats .desc{max-width:280px;font-size:15px;line-height:1.45;color:var(--mute)}
+.cats .desc b{display:block;color:var(--ink);font:400 34px/1 var(--df);text-transform:uppercase;margin-bottom:10px}
+.idx{display:flex;gap:14px;align-items:center}
+.idx button{all:unset;cursor:pointer;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:500 14px Inter}
+.idx button:hover{border-color:var(--acc);color:var(--acc)}
+.cview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;cursor:none;touch-action:pan-y;padding-top:26px}
+.slot{position:relative;display:block;color:inherit}
+.slot .ph{position:relative;aspect-ratio:3/4.4;background:var(--card);overflow:hidden}
+.slot .lay{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.slot .lay img,.slot .lay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.slot .lay video{opacity:0;transition:opacity .4s}.slot.play .lay.a video{opacity:1}
+.slot .brush{position:absolute;left:-12px;top:-20px;z-index:3}
+.slot .nm{margin-top:12px;font:600 17px/1.2 Inter,sans-serif;text-transform:uppercase}
+.slot .ct{font:500 14px "IBM Plex Mono",monospace;margin-top:4px}
+/* strip */
+.whead{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 30px;gap:20px}
+.strip{position:relative;height:var(--sh);overflow:hidden;cursor:none;touch-action:pan-y}
+.sc{position:absolute;top:0;left:0;height:100%;background:var(--card);will-change:transform;overflow:hidden;color:inherit}
+.sc .md{position:absolute;right:18px;top:50%;transform:translateY(-50%);overflow:hidden;background:#0001}
+.sc .md img,.sc .md video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sc .md video{opacity:0;transition:opacity .35s}.sc.play .md video{opacity:1}
+.sc .vt{position:absolute;left:16px;bottom:16px;writing-mode:vertical-rl;transform:rotate(180deg);font:400 54px/.86 var(--df);text-transform:uppercase;white-space:nowrap;max-height:calc(100% - 70px);overflow:hidden}
+.sc .no{position:absolute;left:18px;top:16px;font:500 12px "IBM Plex Mono",monospace}
+.sc .no::before{content:"[ "}.sc .no::after{content:" ]"}
+.dragc{position:fixed;left:0;top:0;z-index:70;pointer-events:none;font:400 18px/1 var(--df);text-transform:uppercase;background:var(--bg);color:var(--ink);padding:10px 14px;transform:translate(-50%,-50%) scale(0);transition:transform .25s;white-space:nowrap}
+.dragc.on{transform:translate(-50%,-50%) scale(1)}.dragc span{color:var(--acc)}
+footer{padding:90px 0 60px}
+footer .big{font:400 clamp(60px,10vw,160px)/.9 var(--df);text-transform:uppercase;margin:16px 0 24px}
+footer .row{display:flex;gap:28px;flex-wrap:wrap}
+footer a{color:inherit}
+/* work page */
+.wtop{padding:40px 0 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.wtop h1{font:400 clamp(70px,11vw,170px)/.86 var(--df);text-transform:uppercase;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:28px}
+.tabs button{all:unset;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--acc);border-left:2px solid var(--acc);border-right:2px solid var(--acc);padding:0 8px}
+.grid{columns:4 260px;column-gap:18px;padding-bottom:80px}
+.gi{break-inside:avoid;margin-bottom:26px;display:block;cursor:pointer;transition:opacity .4s,transform .4s}
+.gi.hid{display:none}
+.gi .md{position:relative;overflow:hidden;background:var(--card)}
+.gi .md img,.gi .md video{display:block;width:100%;height:auto}
+.gi .md video{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.gi:hover .md video{opacity:1}
+.gi .md img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}.gi:hover .md img{transform:scale(1.03)}
+.gi .cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.gi .cap b{font:600 15px Inter;text-transform:uppercase}
+/* project view */
+.pv{display:grid;grid-template-columns:340px minmax(0,1fr);gap:40px;padding:30px 0 30px;min-height:calc(100vh - 64px - 150px)}
+.pv .side{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.pv h1{font:400 clamp(56px,6vw,104px)/.88 var(--df);text-transform:uppercase;margin:28px 0 18px;pointer-events:none}
+.see{position:relative;z-index:2}
+.plinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.pv .d{font-size:15px;line-height:1.5;color:var(--mute);max-width:300px}
+.pv .stage{position:relative;display:grid;place-items:center;background:var(--card);height:calc(100vh - 64px - 200px);min-height:420px;overflow:hidden;cursor:none}
+.pv .stage .m{position:absolute;inset:0;margin:auto;width:92%;height:88%;object-fit:contain;display:block;transform-origin:center;transition:transform .32s cubic-bezier(.7,0,.3,1)}
+.pv .stage .m.sq{transform:scaleX(0)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 30px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{all:unset;cursor:pointer;flex:0 0 auto;height:74px;opacity:.45;transition:opacity .3s;outline-offset:3px}
+.thumbs button img{height:100%;display:block}
+.thumbs button[aria-current=true]{opacity:1;outline:2px solid var(--acc)}
+.thumbs button:hover{opacity:1}
+
+/* about */
+.ab-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:40px 0 80px;align-items:start}
+.ab-ph{position:sticky;top:90px}
+.ab-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(1)}
+.ab-ph .cap{display:flex;justify-content:space-between;margin-top:10px}
+.ab-h{font:400 clamp(64px,10vw,160px)/.86 var(--df);text-transform:uppercase;margin:0 0 30px}
+.ab-st{font:400 clamp(28px,3vw,46px)/1.05 var(--df);text-transform:uppercase;margin:0 0 26px}
+.ab-st em{font-style:normal;color:var(--acc)}
+.ab-p{font-size:17px;line-height:1.55;color:var(--mute);max-width:560px;margin:0 0 30px}
+.ab-btns{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.ab-btns .brush{font-size:20px;padding:10px 34px 10px 28px;text-decoration:none}
+.ab-sec{border-top:2px solid var(--ink);padding:16px 0 50px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.ab-rows{border-top:1px solid var(--line)}
+.ab-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);transition:padding .4s cubic-bezier(.2,.8,.2,1)}
+.ab-row:hover{padding-left:10px}
+.ab-row b{display:block;font:400 30px/1 var(--df);text-transform:uppercase;transition:color .3s}
+.ab-row:hover b{color:var(--acc)}
+.ab-row span{display:block;color:var(--mute);font-size:14px;margin-top:6px;line-height:1.45}
+.ab-row ul{margin:10px 0 0;padding-left:16px;color:var(--mute);font-size:14px;line-height:1.5}
+.tick{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:18px 0;margin:10px 0 60px}
+.tick .tr{display:inline-flex;gap:48px;animation:tk 28s linear infinite;font:400 54px/1 var(--df);text-transform:uppercase}
+.tick .tr i{font-style:normal;color:var(--acc)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.langs div{border-top:1px solid var(--line);padding-top:12px}
+.langs b{display:block;font:400 34px/1 var(--df);text-transform:uppercase}
+@media(max-width:900px){.ab-top,.ab-sec{grid-template-columns:minmax(0,1fr);gap:22px}.ab-ph{position:static;max-width:300px}.ab-row{grid-template-columns:minmax(0,1fr);gap:4px}.langs{grid-template-columns:repeat(2,minmax(0,1fr))}.tick .tr{font-size:38px}}
+
+/* contact */
+.ct-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:40px 0 30px}
+.ct-h{font:400 clamp(70px,12vw,190px)/.86 var(--df);text-transform:uppercase;margin:0}
+.ct-h em{font-style:normal;color:var(--acc)}
+.ct-meta{display:grid;gap:6px;text-align:right}
+.ct-list{border-top:2px solid var(--ink);margin-bottom:40px}
+.ct-row{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.ct-row b{font:400 clamp(34px,5vw,76px)/1 var(--df);text-transform:uppercase;transition:color .3s;overflow-wrap:anywhere}
+.ct-row .ar{font:400 40px/1 var(--df);transition:transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.ct-row:hover{padding-left:14px}.ct-row:hover b,.ct-row:hover .ar{color:var(--acc)}.ct-row:hover .ar{transform:translate(8px,-8px)}
+.ct-row .ok{color:var(--acc)}
+.ct-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:80px}
+.ct-bottom div{border-top:1px solid var(--line);padding-top:12px}
+.ct-bottom b{display:block;font:400 30px/1.1 var(--df);text-transform:uppercase;margin-top:6px}
+@media(max-width:900px){.ct-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.ct-row b{font-size:34px;overflow-wrap:normal}.ct-row .mono{grid-column:1/-1}.ct-meta{text-align:left}.ct-bottom{grid-template-columns:minmax(0,1fr)}}
+
+.langsw{align-items:center;gap:8px!important}.langsw button{opacity:.45;transition:opacity .3s,color .3s}.langsw button:hover{opacity:1}.langsw button.on{opacity:1;color:var(--acc)}
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;background:#1a1a17;color:#f1ede3;overflow:hidden;transition:background-color .9s ease .3s}
+.pre-half{position:absolute;inset:0;background:url(media/pre_statue.webp) 50% 42%/auto 88vh no-repeat;opacity:0;transition:transform 1.2s cubic-bezier(.76,0,.24,1),opacity 1.2s ease;
+ --mx:linear-gradient(90deg,transparent calc(50vw - 35vh),#000 calc(50vw - 18vh),#000 calc(50vw + 18vh),transparent calc(50vw + 35vh));--my:linear-gradient(180deg,#000 72%,transparent 93%);-webkit-mask-image:var(--mx),var(--my);-webkit-mask-composite:source-in;mask-image:var(--mx),var(--my);mask-composite:intersect}
 .pre-half.l{clip-path:inset(0 50% 0 0)}.pre-half.r{clip-path:inset(0 0 0 50%)}
-@keyframes prein{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.pre.ready .pre-half{opacity:.9}
 .pre.done{background-color:transparent;pointer-events:none}
-.pre.ready .pre-half{animation:prein 1.4s cubic-bezier(.2,.8,.2,1) forwards}
-.pre.done .pre-half{animation:none;opacity:0}
-.pre.done .pre-half.l{transform:translateX(-45vw)}.pre.done .pre-half.r{transform:translateX(45vw)}
-.pre.done .pre-in{opacity:0;transform:translateY(12px)}
-.pre-in{position:absolute;left:clamp(24px,5vw,64px);bottom:clamp(28px,6vh,64px);width:min(340px,70vw);transition:opacity .5s ease,transform .5s ease}
-.pre-name{font:700 clamp(34px,5vw,52px)/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);overflow:hidden}
-.pre-name span{display:block;transform:translateY(105%);animation:preup .8s cubic-bezier(.2,.8,.2,1) forwards}
-.pre-name span+span{animation-delay:.08s}
-.pre-name i{font-style:normal;color:var(--acc)}
+.pre.done .pre-half{opacity:0}.pre.done .pre-half.l{transform:translateX(-45vw)}.pre.done .pre-half.r{transform:translateX(45vw)}
+.pre-in{position:absolute;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:clamp(24px,5vh,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;transition:opacity .5s,transform .5s}
+.pre.done .pre-in{opacity:0;transform:translateY(14px)}
+.pre-name{font:400 clamp(48px,8vw,120px)/.86 var(--df);text-transform:uppercase;overflow:hidden}
+.pre-name span{display:block;transform:translateY(105%);animation:preup .9s cubic-bezier(.2,.8,.2,1) forwards}.pre-name span+span{animation-delay:.08s}
+.pre-name i{font-style:normal;color:#5fae8c}
 @keyframes preup{to{transform:none}}
-.pre-bar{height:2px;background:var(--line);margin-top:28px;overflow:hidden}
-.pre-bar b{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
-.pre-num{font:500 13px/1 "Inter",sans-serif;color:var(--mute);margin-top:12px;font-variant-numeric:tabular-nums;text-align:right}
-body.loading{overflow:hidden}
-@media (prefers-reduced-motion:reduce){.pre{display:none}}
-</style><style>
-.side-statue{position:fixed;top:0;height:100vh;width:calc(50vw - 630px);overflow:hidden;z-index:0;pointer-events:none;opacity:.8}
-
-.side-statue.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 80%,transparent 100%)}
-.side-statue.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000 80%,transparent 100%);mask-image:linear-gradient(270deg,#000 80%,transparent 100%)}
-.side-statue img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);background:none;border-radius:0;
--webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
-body>*:not(.pre):not(.side-statue):not(.navbar):not(script):not(style){position:relative;z-index:1}
-@media(max-width:1700px){.side-statue{display:none}}
-.foot{position:relative;overflow:hidden;background:#1a1a1a!important;color:var(--ink)!important;padding:96px 0!important;min-height:72vh;box-sizing:border-box;display:flex;align-items:center;border-top:1px solid var(--line)}
-.foot>.w{width:100%}
-.foot .w{position:relative;z-index:1;transform:translateY(60px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s,opacity .8s ease .55s}
-.foot.open .w{transform:none;opacity:1}
-
-</style>
-<style>
-/* ---- uncover + circle footer ---- */
-.page-wrap{display:block;position:relative;z-index:2;background:var(--bg);border-radius:0 0 36px 36px;box-shadow:0 40px 80px rgba(0,0,0,.55);padding-bottom:40px}
-.foot{position:sticky!important;bottom:0;z-index:0!important;clip-path:circle(0% at 50% 100%);transition:clip-path 1.25s cubic-bezier(.76,0,.24,1)}
-.foot.open{clip-path:circle(150% at 50% 100%)}
-.side-statue{z-index:3!important;transition:opacity .6s ease}
-body.foot-on .side-statue{opacity:0!important}
-body>*:not(.pre):not(.side-statue):not(.navbar):not(script):not(style):not(.foot):not(.ux-cursor):not(.ux-progress){position:relative;z-index:2}
-/* ---- scroll reveal ---- */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-.rv-h{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1s cubic-bezier(.76,0,.24,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-.rv-h.in{clip-path:inset(0 0 -10% 0);transform:none}
-/* ---- media hover ---- */
-figure{overflow:visible;position:relative}
-figure .mw{position:relative;overflow:hidden;border-radius:6px;transform:translateZ(0) scale(1);transform-origin:50% 55%;transition:transform .65s cubic-bezier(.3,1.35,.45,1),box-shadow .65s cubic-bezier(.3,1.35,.45,1);will-change:transform;backface-visibility:hidden;contain:paint}
-figure .mw>video,figure .mw>img{display:block;width:100%;transform:translateZ(0) scale(1);transition:transform .65s cubic-bezier(.3,1.35,.45,1);backface-visibility:hidden}
-figure:hover{z-index:5}
-figure:hover .mw{transform:translateZ(0) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-figure:hover .mw>video,figure:hover .mw>img{transform:translateZ(0) scale(1.03)}
-figure figcaption{transition:color .4s cubic-bezier(.65,0,.35,1)}
-figure:hover figcaption{color:var(--acc)}
-/* ---- nav underline ---- */
-.top nav a{position:relative}
-.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.76,0,.24,1)}
-.top nav a:hover::after,.top nav a.cur::after{transform:scaleX(1);transform-origin:left}
-/* ---- scroll progress ---- */
-.ux-progress{position:fixed!important;left:0;top:0;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:60!important;pointer-events:none}
-/* ---- cursor ---- */
-.ux-cursor{position:fixed!important;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--acc);z-index:90!important;pointer-events:none;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s;display:grid;place-items:center;font:600 11px Inter,sans-serif;color:#141414;letter-spacing:.04em;opacity:0}
-.ux-cursor.on{opacity:1}
-.ux-cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(163,200,255,.18);border:1.5px solid var(--acc)}
-.ux-cursor.link{width:34px;height:34px;margin:-17px 0 0 -17px;background:transparent;border:1.5px solid var(--acc)}
-@media (pointer:coarse){.ux-cursor{display:none}}
-/* ---- magnetic ---- */
-.mag{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-@media (prefers-reduced-motion:reduce){.rv,.rv-h{opacity:1!important;transform:none!important;clip-path:none!important}.foot{clip-path:none}.ux-cursor{display:none}}
-</style>
-<style>
-/* entry choice */
-.pre-choose{display:flex;gap:10px;margin-top:22px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.pre-r{display:flex;flex-direction:column;align-items:flex-end;gap:14px;min-width:220px}
+.pre-num{font:400 clamp(48px,7vw,96px)/1 var(--df);font-variant-numeric:tabular-nums}
+.pre-bar{width:220px;height:2px;background:#ffffff22;overflow:hidden}.pre-bar b{display:block;height:100%;background:#5fae8c;transform-origin:left;transform:scaleX(0)}
+.pre-choose{display:flex;gap:10px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
 .pre.choosing .pre-choose{opacity:1;transform:none;pointer-events:auto}
-.pre.choosing .pre-bar,.pre.choosing .pre-num{opacity:0;transition:opacity .4s}
-.pre-choose button{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font:500 14px Inter,sans-serif;border-radius:99px;padding:11px 18px;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.35,.45,1),background .3s,color .3s,border-color .3s}
-.pre-choose .on{background:var(--acc);color:#141414;border:1px solid var(--acc)}
-.pre-choose .off{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.pre-choose button:hover{transform:translateY(-2px) scale(1.04)}
-.pre-choose .off:hover{border-color:var(--ink)}
-.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
-.eq i{width:2px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
-.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}.eq i:nth-child(4){animation-delay:-.2s}
-@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
-.eq.flat i{animation:none;transform:scaleY(.25)}
+.pre.choosing .pre-num,.pre.choosing .pre-bar{display:none}
+.pre-choose button{all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font:500 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;border-radius:99px;padding:13px 18px;transition:transform .45s cubic-bezier(.3,1.35,.45,1),background .3s,color .3s}
+.pre-choose .on{background:#f1ede3;color:#1a1a17}.pre-choose .off{border:1px solid #f1ede355;color:#f1ede3}
+.pre-choose button:hover{transform:translateY(-2px) scale(1.04)}.pre-choose .on:hover{background:#5fae8c}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:11px}.eq i{width:2px;height:100%;background:currentColor;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+.eq.flat i{animation:none;height:3px}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+@media (prefers-reduced-motion:reduce){.pre{display:none}}
 /* music toggle */
-.music{position:fixed!important;left:20px;bottom:20px;z-index:70!important;display:inline-flex;align-items:center;gap:9px;background:rgba(35,35,35,.9);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:9px 14px;font:500 12px Inter,sans-serif;cursor:pointer;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.3,1.35,.45,1),border-color .3s}
-.music.show{opacity:1;transform:none;pointer-events:auto}
-.music:hover{border-color:var(--acc)}
-.music .eq{color:var(--acc)}
-@media(max-width:700px){.music{left:auto;right:14px;bottom:14px;padding:11px;gap:0}.music .mlabel{display:none}.pre-choose{flex-wrap:wrap}.pre-choose button{padding:10px 14px;font-size:13px}}
+.music{position:fixed;left:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:10px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:99px;padding:10px 16px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.3,1.35,.45,1),background .3s,color .3s}
+.music.show{opacity:1;transform:none;pointer-events:auto}.music:hover{background:var(--ink);color:var(--bg)}
+/* dark reveal footer */
+.fwrap{background:#1a1a17;color:#f1ede3;clip-path:circle(var(--fr,0%) at 50% 100%);margin-top:40px}
+.fwrap footer{padding:110px 0 80px}
+.fwrap .lbl{color:#5fae8c}.fwrap .see{color:#f1ede3}.fwrap .see::before,.fwrap .see::after{color:#5fae8c}
+.fwrap .big{font-size:clamp(56px,11vw,200px)}
+html[lang=ru] .fwrap .big{font-size:clamp(40px,7vw,130px)}
+.fwrap .row a:hover{color:#5fae8c}
+@media(max-width:700px){.music{left:auto;right:14px;bottom:14px;padding:12px}.music .mlabel{display:none}.pre-in{flex-direction:column;align-items:flex-start}.pre-r{align-items:flex-start}.pre-choose{flex-wrap:wrap}}
+/* menu */
+.menu{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--bg);clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.77,0,.18,1);visibility:hidden}
+.menu.open{clip-path:inset(0 0 0 0);visibility:visible}
+.menu .pic{position:relative;overflow:hidden;background:#0d0d0d}
+.menu .pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.menu .pic>.on{opacity:1;transform:scale(1)}
+.menu .side{display:flex;flex-direction:column;justify-content:space-between;padding:22px 34px 26px}
+.menu .tp{display:flex;justify-content:space-between}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li{border-top:1px solid var(--line)}.menu li:last-child{border-bottom:1px solid var(--line)}
+.menu li>a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:10px 0;color:inherit;text-decoration:none;cursor:pointer}
+.menu .wrap{overflow:hidden}
+.menu .big{display:block;font:400 clamp(48px,7vw,104px)/.95 var(--df);text-transform:uppercase;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.menu.open .big{transform:none}
+.menu.open li:nth-child(2) .big{transition-delay:.06s}.menu.open li:nth-child(3) .big{transition-delay:.12s}
+.menu li>a:hover .big{color:var(--acc)}
+.menu .sub{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 0 4px 44px}
+.menu .sub a{color:var(--mute);cursor:pointer}.menu .sub a:hover{color:var(--acc)}
+.menu .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.menu .foot a{color:inherit;text-decoration:none}
+/* curtain */
+.cur{position:fixed;inset:0;z-index:90;pointer-events:none;display:none}
+.cur.on{display:block;pointer-events:auto}
+.cur svg{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.cur text{font-family:var(--df)}
+@media(pointer:coarse){.dragc{display:none}}
+@media(max-width:900px){
+ .w{padding:0 18px}.nav{padding:12px 18px;grid-template-columns:auto 1fr auto;gap:10px}.nav .logo{font-size:15px;white-space:nowrap;text-align:center}.nav .hidem{display:none}
+ .hero{grid-template-columns:minmax(0,1fr)}.hero .me{max-width:220px}
+ .cats{grid-template-columns:minmax(0,1fr);gap:24px}
+ .cview{grid-template-columns:minmax(0,1fr)}.cview .slot:nth-child(n+2){display:none}
+ .grid{columns:2 140px;column-gap:12px}
+ .pv{grid-template-columns:minmax(0,1fr)}.pv .stage{height:60vh;min-height:0}.pv .side{order:2}
+ .menu{grid-template-columns:minmax(0,1fr)}.menu .pic{display:none}.menu .side{padding:18px 20px}.menu .sub{padding-left:0}
+ .sc .vt{font-size:40px}
+}
 </style>
 </head>
-<body><audio id="bgm" src="media/music.mp3" loop preload="none"></audio><button class="music" type="button" aria-label="Music on or off"><span class="eq flat"><i></i><i></i><i></i><i></i></span><span class="mlabel">Sound off</span></button><div class="ux-progress" aria-hidden="true"></div><div class="ux-cursor" aria-hidden="true"></div><div aria-hidden="true" class="pre"><div class="pre-half l"></div><div class="pre-half r"></div><div class="pre-in"><div class="pre-name"><span>Makhsum</span><span>Yunusov<i>.</i></span></div><div class="pre-bar"><b></b></div><div class="pre-num">0</div><div class="pre-choose"><button class="on" type="button"><span class="eq"><i></i><i></i><i></i><i></i></span><span data-t="on">Enter with sound</span></button><button class="off" type="button"><span data-t="off">Without sound</span></button></div></div></div><div aria-hidden="true" class="side-statue l"><img alt="" src="media/side_l_dots.webp"/></div><div aria-hidden="true" class="side-statue r"><img alt="" src="media/side_r_glow.webp"/></div><div class="navbar"><div class="w"><header class="top">
-<strong style="font-family:'Inter Tight';font-size:16px">Makhsum Yunusov</strong>
-<nav><a data-i="0" href="#product">Product &amp; 3D</a><a data-i="1" href="#ads">Ads</a><a data-i="2" href="#fintech">Fintech</a><a data-i="3" href="#web">Web</a><a data-i="4" href="#invitations">Invitations</a><a data-i="5" href="#contact">Contact</a></nav>
-<div aria-label="Language" class="langs" role="group"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="uz">UZ</button></div></header></div></div>
-<main class="page-wrap">
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:14px}
-.top nav{display:flex;gap:20px;flex-wrap:wrap}.top nav a{text-decoration:none}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:48px;align-items:end;padding:72px 0 64px}
-.hero .me{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
-.hero .me img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
-@media(max-width:860px){.hero .me{max-width:260px}}
-.hero h1{font-size:clamp(56px,8.6vw,128px);font-weight:700;letter-spacing:-.04em}
-.hero h1 span{color:var(--acc)}
-.hero video{clip-path:inset(1.5% 0 1.5% 0 round 6px)}
-.role{font-family:"Inter Tight";font-size:20px;font-weight:500;margin:18px 0 14px}
-.lede{color:var(--mute);max-width:46ch;margin:0 0 22px}
-.contact{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px}}
-</style>
-<div class="w">
-<section class="hero">
-<div>
-<h1>Makhsum<br/>Yunusov<span>.</span></h1>
-<p class="role" data-i="6">Creative AI Designer</p>
-<p class="lede" data-i="7">Product films, website hero loops and app motion, built from still frame to final cut with AI video, 3D and compositing. Based in Tashkent.</p>
-<div class="contact"><a class="tg" href="https://t.me/mhsm_ft" rel="noopener" target="_blank"><svg aria-hidden="true" height="15" viewbox="0 0 24 24" width="15"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z" fill="currentColor"></path></svg>Telegram</a>
-<a href="mailto:makhsum.yunusov@gmail.com">makhsum.yunusov@gmail.com</a>
-<span>+998 95 030 07 50</span>
+<body>
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-half l"></div><div class="pre-half r"></div>
+ <div class="pre-in"><div class="pre-name"><span>Makhsum</span><span>Yunusov<i>.</i></span></div>
+  <div class="pre-r"><div class="pre-num" id="pnumx">0</div><div class="pre-bar"><b id="pbar"></b></div>
+   <div class="pre-choose"><button class="on" id="snd1"><span class="eq"><i></i><i></i><i></i><i></i></span><span data-t="son">Enter with sound</span></button><button class="off" id="snd0"><span data-t="soff">Without sound</span></button></div></div></div></div>
+<audio id="bgm" src="media/music.mp3" loop preload="none"></audio>
+<button class="music" id="music" type="button" aria-label="Music on or off"><span class="eq flat"><i></i><i></i><i></i><i></i></span><span class="mlabel" data-t="sndoff">Sound off</span></button>
+<div class="cur" id="cur"><svg id="csvg"><defs><mask id="cm"><rect id="cmr" fill="#fff"/><text id="ctext" text-anchor="middle" dominant-baseline="central" fill="#000"></text></mask></defs><rect id="cband" fill="#0a0a0a" mask="url(#cm)"/></svg></div>
+<div class="dragc" id="dragc"><span>[</span> DRAG <span>]</span></div>
+
+<header class="nav mono" id="nav">
+ <div class="l"><button class="burger rl mbtn" id="openM" aria-label="Open menu"><span class="bars"><i></i><i></i></span><span class="roll" data-r>Menu</span></button></div>
+ <div class="logo" data-nav="home">Makhsum Yunusov</div>
+ <div class="r langsw"><button data-lang="en">EN</button><span>/</span><button data-lang="ru">RU</button><span>/</span><button data-lang="uz">UZ</button></div>
+</header>
+
+<div class="menu mono" id="menu">
+ <div class="pic"><img class="on" data-k="work" src="media/s3_statue.webp" alt=""><img data-k="about" src="media/me.webp" alt=""><img data-k="contact" src="media/s1_statue.webp" alt=""></div>
+ <div class="side">
+  <div class="tp"><button class="rl" id="closeM" style="all:unset;cursor:pointer"><span class="roll" data-r data-t="close">Close</span>&nbsp;<b style="color:var(--acc)">×</b></button><span data-t="tzline">Tashkent · GMT+5</span></div>
+  <ol>
+   <li><a data-nav="work" data-k="work"><span>[01]</span><span class="wrap"><span class="big">Work</span></span><span>[19]</span></a><div class="sub" id="msub"></div></li>
+   <li><a data-nav="about" data-k="about"><span>[02]</span><span class="wrap"><span class="big">About</span></span><span>[CV]</span></a></li>
+   <li><a data-nav="contact" data-k="contact"><span>[03]</span><span class="wrap"><span class="big">Contact</span></span><span>[→]</span></a></li>
+  </ol>
+  <div class="foot"><a href="https://t.me/mhsm_ft" target="_blank" rel="noopener">Telegram @mhsm_ft</a><a href="mailto:makhsum.yunusov@gmail.com">makhsum.yunusov@gmail.com</a><a href="media/cv.pdf" download="Makhsum_Yunusov_CV.pdf" data-t="cvpdf">Download CV · PDF</a></div>
+ </div>
 </div>
-</div>
-<figure class="me"><img alt="Portrait of Makhsum Yunusov" src="media/me.webp" fetchpriority="high"/></figure>
-</section>
-</div>
-<style>
-.case{border-top:1px solid var(--line);padding:56px 0 72px}
-.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-bottom:32px}
-.head h2{font-size:clamp(34px,5vw,52px);font-weight:600}
-.meta{font-size:14px;color:var(--mute);margin-top:12px}
-.head p{margin:0;max-width:62ch}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
-figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
-.sq{aspect-ratio:1;object-fit:cover}video.sq{object-position:50% 30%}
-.tall{height:min(70vh,640px);overflow-y:auto;border-radius:6px;background:var(--card)}.tall img{border-radius:0}
-.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,320px));gap:16px}
-@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr);gap:16px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
-.chead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:8px}
-.chead h2{font-size:clamp(34px,5vw,52px);font-weight:600}.chead p{margin:0;color:var(--mute)}
-.phones{grid-template-columns:repeat(4,minmax(0,1fr))}
-.proj{margin-top:44px}
-.phead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-bottom:20px}
-.phead h3{font-size:24px;font-weight:600}.phead p{margin:0;max-width:62ch}
-.wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.osb{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.osb1{grid-template-columns:minmax(0,1fr)}
-@media(max-width:860px){.chead,.phead{grid-template-columns:minmax(0,1fr);gap:12px}.osb,.wide{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top nav{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;max-width:100%}.top nav a{white-space:nowrap;flex-shrink:0}.top{flex-direction:column;align-items:flex-start;gap:10px}.phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{gap:10px}.case{padding:40px 0 48px}.proj{margin-top:32px}}
-</style>
-<div class="w">
-<section class="case" id="product">
-<div class="chead"><h2 data-i="8" data-n="01">Product film &amp; 3D</h2><p data-i="9">Product films, renders and app motion.</p></div>
-<div class="proj">
-<div class="phead"><div><h3 data-i="10">Electric toothbrush brand</h3><div class="meta" data-i="11">Agency project · 2026</div></div><p data-i="12">A product film: a camera move that dives into the brush head and through the bristles on a clean white field, ending on white to hand off to the next section of the client's site. Made with AI video from product renders, finish matched to the real brush. I also animated the app's face-scan screens and made short product motion clips.</p></div>
-<div class="grid3">
-<figure><video aria-label="Camera moves from the toothbrush body into its bristles and fades to white" class="sq" loop="" muted="" playsinline="" poster="media/toothfairy_film.jpg" preload="metadata" src="media/toothfairy_film.mp4"></video><figcaption data-i="65">Product film</figcaption></figure>
-<figure><img alt="Electric toothbrush on white" class="sq" loading="lazy" src="media/tf_brush.jpg"/><figcaption data-i="13">Product render</figcaption></figure>
-<figure><img alt="Translucent teeth model with blue scan mesh" class="sq" loading="lazy" src="media/tf_teeth_scan.jpg"/><figcaption data-i="14">Teeth scan</figcaption></figure>
-<figure><video aria-label="Face scan mesh appears over a smiling man" autoplay="" class="sq" loop="" muted="" playsinline="" poster="media/tf_scan_1.jpg" preload="metadata" src="media/tf_scan_1.mp4"></video><figcaption data-i="16">App: face scan</figcaption></figure>
-<figure><video aria-label="Toothbrush turns slowly on a white field" class="sq" loop="" muted="" playsinline="" poster="media/tf_brush_move.jpg" preload="metadata" src="media/tf_brush_move.mp4"></video><figcaption data-i="17">Product motion</figcaption></figure>
-<figure><video aria-label="Face scan mesh appears over a smiling woman" autoplay="" class="sq" loop="" muted="" playsinline="" poster="media/tf_scan_2.jpg" preload="metadata" src="media/tf_scan_2.mp4"></video><figcaption data-i="18">App: face scan</figcaption></figure>
-</div>
-</div>
-</section>
-<section class="case" id="ads">
-<div class="chead"><h2 data-i="19" data-n="02">Ads &amp; social video</h2><p data-i="20">Reels and short spots for brands, generated, rendered in 3D and edited.</p></div>
-<div class="proj">
-<div class="phead"><div><h3 data-i="21">Property lender, UK</h3><div class="meta" data-i="22">Agency project · 2026</div></div><p data-i="23">A crane stacks a London house storey by storey while a counter runs down to “approval in 10 days”. Two Blender pieces: a tiled wall and a bathroom wall where tiles flip to show the hook, the offer and the logo. Modelled, lit and rendered in Cycles, graded in DaVinci.</p></div>
-<div class="phones">
-<figure><video aria-label="Crane lowers house floors onto a stack over a London skyline" autoplay="" loop="" muted="" playsinline="" poster="media/gogo_crane.jpg" preload="metadata" src="media/gogo_crane.mp4"></video><figcaption data-i="24">AI video, edit</figcaption></figure>
-<figure><video aria-label="Patterned tiles flip to reveal a framed message" autoplay="" loop="" muted="" playsinline="" poster="media/gogo_tiles.jpg" preload="metadata" src="media/gogo_tiles.mp4"></video><figcaption data-i="25">Tile flip, Blender</figcaption></figure>
-<figure><video aria-label="Bathroom wall tiles flip to show text and logo" autoplay="" loop="" muted="" playsinline="" poster="media/gogo_bath.jpg" preload="metadata" src="media/gogo_bath.mp4"></video><figcaption data-i="26">Bathroom, Blender</figcaption></figure>
-</div>
-</div>
-<div class="proj">
-<div class="phead"><div><h3 data-i="27">Retail &amp; brand spots</h3><div class="meta" data-i="28">Agency projects · 2026</div></div><p data-i="29">A 15-second spot for an electronics retailer's one-day sale: a pile of old phones rings, the camera pushes in to the one new phone, then the frame blurs into the −70% offer (footage, sound design and edit). A daytime remake of a night-city suitcase reel with the brand's stickers landing on the case. And a reel for the agency itself: a climber hanging a banner off a skyscraper.</p></div>
-<div class="phones">
-<figure><video aria-label="Pile of old phones with one new phone in the centre, then a sale card" autoplay="" loop="" muted="" playsinline="" poster="media/mediapark.jpg" preload="metadata" src="media/mediapark.mp4"></video><figcaption data-i="30">Retail sale spot, 15s</figcaption></figure>
-<figure><video aria-label="Black suitcase in a sunny courtyard gets pink stickers" autoplay="" loop="" muted="" playsinline="" poster="media/lette.jpg" preload="metadata" src="media/lette.mp4"></video><figcaption data-i="31">Suitcase reel</figcaption></figure>
-<figure><video aria-label="Climber unfurls a black banner high on a skyscraper" autoplay="" loop="" muted="" playsinline="" poster="media/eloq_banner.jpg" preload="metadata" src="media/eloq_banner.mp4"></video><figcaption data-i="32">Agency brand reel</figcaption></figure>
-</div>
-</div>
-</section>
-<section class="case" id="fintech">
-<div class="chead"><h2 data-i="33" data-n="03">Fintech motion</h2><p data-i="34">Static key visuals for financial brands turned into short loops.</p></div>
-<div class="proj">
-<div class="phead"><div><h3 data-i="35">Cards, stats and logos</h3><div class="meta" data-i="36">Agency projects · 2026</div></div><p data-i="37">A card spinning out of a light portal and orbiting a dark globe, a stat card sliding over a field of partner cards, and a logo of chrome spheres that dissolve into water and reassemble.</p></div>
-<div class="phones">
-<figure><video aria-label="Black card flies out of a violet light portal" autoplay="" loop="" muted="" playsinline="" poster="media/moneliq_portal.jpg" preload="metadata" src="media/moneliq_portal.mp4"></video><figcaption data-i="38">Card from a portal</figcaption></figure>
-<figure><video aria-label="Two cards orbit a dark globe" autoplay="" loop="" muted="" playsinline="" poster="media/moneliq_globe.jpg" preload="metadata" src="media/moneliq_globe.mp4"></video><figcaption data-i="39">Cards around a globe</figcaption></figure>
-<figure><video aria-label="Pink 51.15% figure over a field of business cards" autoplay="" loop="" muted="" playsinline="" poster="media/lmr_slide.jpg" preload="metadata" src="media/lmr_slide.mp4"></video><figcaption data-i="40">Stat slide for a carousel</figcaption></figure>
-</div>
-</div>
-<div class="grid2 wide">
-<figure><video aria-label="Chrome spheres over dark water burst into droplets and re-form a logo" autoplay="" loop="" muted="" playsinline="" poster="media/hisab_logo.jpg" preload="metadata" src="media/hisab_logo.mp4"></video><figcaption data-i="41">Logo animation</figcaption></figure>
-</div>
-</section>
-<section class="case" id="web">
-<div class="chead"><h2 data-i="42" data-n="04">Web design</h2><p data-i="43">Websites I designed and built.</p></div>
-<div class="proj">
-<div class="phead"><div><h3 data-i="44">Osborn</h3><div class="meta" data-i="45">Personal concept · 2026</div><div class="links"><a href="https://osborn-site.vercel.app" rel="noopener" target="_blank">osborn-site.vercel.app ↗</a></div></div><p data-i="46">A founder website for a fictional tech magnate: editorial white layout, oversized portraits cut out on white, smooth scroll and reveal motion, an audio bar and a full numbers, values and ventures structure. I designed it, generated and retouched the imagery, and built the page.</p></div>
-<div class="grid2 osb osb1">
-<figure><video aria-label="Scrolling through the white Osborn website" autoplay="" loop="" muted="" playsinline="" poster="media/osborn_scroll.jpg" preload="metadata" src="media/osborn_scroll.mp4"></video><figcaption data-i="48">Final version, desktop scroll</figcaption></figure>
-</div>
-</div>
-</section>
-<section class="case" id="invitations">
-<div class="chead"><h2 data-i="49" data-n="05">Invitations</h2><p data-i="50">Wedding invitations: motion invitations to send in messengers, and invitation websites.</p></div>
-<div class="proj">
-<div class="phead"><div><h3 data-i="51">Invitated</h3><div class="meta" data-i="52">Own studio · 2026</div><div class="links"><a href="https://invitated-sealed.vercel.app" rel="noopener" target="_blank">Sealed ↗</a><a href="https://invitated-bow.vercel.app" rel="noopener" target="_blank">Bow ↗</a></div></div><p data-i="53">My own wedding invitation studio. The website opens on a night sky the guest flies through into a veil on a seaside terrace; the date unlocks when you hold its rosette, the day's programme draws itself along a vine, a map flies over Tashkent down to the venue, and a dress code, RSVP and countdown close it. Design, generated scenes, illustration and motion are mine; the site is built with Claude Code.</p></div>
-<div class="phones">
-<figure><video aria-label="Phone walkthrough of a black and white wedding invitation website" autoplay="" loop="" muted="" playsinline="" poster="media/invitated_mono.jpg" preload="metadata" src="media/invitated_mono.mp4"></video><figcaption data-i="54">Invitation website, mobile</figcaption></figure>
-<figure><video aria-label="Paper envelope opening to reveal a card" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="media/envelope.mp4"></video><figcaption data-i="55">Envelope invitation, EN and UZ</figcaption></figure>
-<figure><video aria-label="A rolled scroll opens into a floral wedding card" autoplay="" loop="" muted="" playsinline="" poster="media/inv_scroll.jpg" preload="metadata" src="media/inv_scroll.mp4"></video><figcaption data-i="56">Scroll invitation</figcaption></figure>
-<figure><video aria-label="A seashell opens over the sky and drops into water with pearls" autoplay="" loop="" muted="" playsinline="" poster="media/inv_shell.jpg" preload="metadata" src="media/inv_shell.mp4"></video><figcaption data-i="57">Seashell invitation</figcaption></figure>
-</div>
-</div>
-<div class="proj">
-<div class="phead"><div><h3 data-i="58">Peacock invitation</h3><div class="meta" data-i="59">Client project · 2026</div></div><p data-i="60">A motion invitation for another studio: peacock feathers part into an ornate arch where the card text sits.</p></div>
-<div class="phones">
-<figure><video aria-label="Peacock feathers open into an ornate arch frame" autoplay="" loop="" muted="" playsinline="" poster="media/inv_peacock.jpg" preload="metadata" src="media/inv_peacock.mp4"></video><figcaption data-i="61">Peacock invitation</figcaption></figure>
-</div>
-</div>
-</section>
-</div>
+
+<!-- ============ HOME ============ -->
+<main class="view on" id="v-home">
+ <div class="w">
+  <section class="hero">
+   <div><h1 id="hh"><i id="hbr" aria-hidden="true"></i><span class="l1">C<span id="hR">R</span>eative</span><span class="l2" id="hl2">A<span id="hI">I</span> <em>Designer</em></span></h1>
+    <div class="meta mono"><span data-t="m1">Product films</span><span data-t="m2">Hero loops</span><span data-t="m3">3D · Motion</span><span data-t="m4">Tashkent, UZ</span></div></div>
+   <div class="me"><img src="media/me.webp" alt="Portrait of Makhsum Yunusov"></div>
+  </section>
+  <section class="cats">
+   <div class="info">
+    <div class="top"><span class="lbl" data-t="l1">01. Categories</span><button class="see" data-nav="work" data-t="seeall">See all</button></div>
+    <div class="desc" id="cdesc"></div>
+    <div><div class="idx"><button id="cprev" aria-label="Previous">←</button><span class="mono" id="cnum"></span><button id="cnext" aria-label="Next">→</button></div>
+     <p class="mono" style="color:var(--mute);margin:16px 0 0" data-t="hint1">Drag to flip · click to open</p></div>
+   </div>
+   <div class="cview" id="cview"></div>
+  </section>
+  <div class="whead"><span class="lbl" data-t="l2">02. All work</span><span class="mono hidem" style="color:var(--mute)" data-t="hint2">Drag to spin · click to open</span><button class="see" data-nav="work" data-t="seeall">See all</button></div>
+ </div>
+ <div class="strip" id="strip"></div>
+ <div class="fwrap" id="fwrap"><div class="w"><footer id="contact"><span class="lbl" data-t="l3">03. Contact</span><div class="big" data-t="happy">Happy to<br>collaborate</div><button class="see" data-nav="contact" style="margin-bottom:22px" data-t="touch">Get in touch</button>
+  <div class="row mono"><a href="https://t.me/mhsm_ft" target="_blank" rel="noopener">Telegram @mhsm_ft</a><a href="mailto:makhsum.yunusov@gmail.com">makhsum.yunusov@gmail.com</a><span>+998 95 030 07 50</span></div></footer></div></div>
 </main>
-<script>document.querySelectorAll('figure').forEach(f=>{const m=f.querySelector(':scope>video,:scope>img');if(!m)return;const w=document.createElement('div');w.className='mw';m.parentNode.insertBefore(w,m);w.appendChild(m)});</script>
-<style>
-.foot{background:var(--ink);color:var(--bg);padding:64px 0}
-.foot h2{font-size:clamp(34px,5vw,52px);font-weight:600;margin-bottom:20px}
-.foot a:hover{color:var(--acc)}
-.foot .contact{font-size:18px}
-</style>
-<footer class="foot" id="contact">
-<div class="w">
-<h2 data-i="62">Happy to collaborate.</h2>
-<div class="contact"><a class="tg" href="https://t.me/mhsm_ft" rel="noopener" target="_blank"><svg aria-hidden="true" height="15" viewbox="0 0 24 24" width="15"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z" fill="currentColor"></path></svg>Telegram</a>
-<a href="mailto:makhsum.yunusov@gmail.com">makhsum.yunusov@gmail.com</a>
-<span>+998 95 030 07 50</span>
-<span data-i="64">Tashkent, Uzbekistan</span>
-</div>
-</div>
-</footer>
+
+<!-- ============ WORK PAGE ============ -->
+<main class="view" id="v-work">
+ <div class="w">
+  <div class="wtop"><h1 id="wtitle">Work</h1><span class="mono" id="wcount"></span></div>
+  <div class="tabs mono" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+
+<!-- ============ ABOUT ============ -->
+<main class="view" id="v-about">
+ <div class="w">
+  <section class="ab-top">
+   <div class="ab-ph"><img src="media/me.webp" alt="Portrait of Makhsum Yunusov"><div class="cap mono"><span>(Makhsum Yunusov)</span><span data-t="tz2">(Tashkent, UZ)</span></div></div>
+   <div>
+    <h1 class="ab-h">About</h1>
+    <p class="ab-st" data-t="abst">Creative AI designer. I make <em>product films</em>, ads and web visuals with AI, 3D and motion.</p>
+    <p class="ab-p" data-t="abp">I work at Eloqwnt, a strategy-led design agency from Dubai, in the Tashkent office. Before design I worked in international logistics and education, so I am used to clients, deadlines and remote teams. I study Business Management at Westminster International University in Tashkent and work in English, Russian and Uzbek.</p>
+    <div class="ab-btns"><a class="brush" href="media/cv.pdf" download="Makhsum_Yunusov_CV.pdf" data-t="dlcv">Download CV</a><button class="see" data-nav="contact" data-t="contact">Contact</button><button class="see" data-nav="work" data-t="seework">See work</button></div>
+   </div>
+  </section>
+ </div>
+ <div class="tick" aria-hidden="true"><div class="tr" id="tick"></div></div>
+ <div class="w">
+  <section class="ab-sec"><span class="lbl" data-t="ex">01. Experience</span>
+   <div class="ab-rows">
+    <div class="ab-row"><span class="mono" data-t="d1">Apr 2026 — now</span><div><b>Creative AI Designer</b><span data-t="e1">Eloqwnt · strategy-led design agency, Dubai · Tashkent office</span>
+     <ul data-t="bul"><li>Visual content for brands in retail, fintech, real estate and healthcare: social posts, short videos, website visuals</li><li>From brief to drafts, revisions and final delivery on deadline</li><li>Images, video and 3D with AI tools, Blender, Figma and DaVinci Resolve</li></ul></div></div>
+    <div class="ab-row"><span class="mono">2023 — 2024</span><div><b>Fleet Management</b><span data-t="e2">K3 Hauler · US car-hauling logistics</span></div></div>
+    <div class="ab-row"><span class="mono">2023</span><div><b>Teaching Assistant</b><span data-t="e3">Result School · Tashkent</span></div></div>
+    <div class="ab-row"><span class="mono">2022</span><div><b>Office Manager</b><span>Result School · Tashkent</span></div></div>
+   </div></section>
+  <section class="ab-sec"><span class="lbl" data-t="ed">02. Education</span>
+   <div class="ab-rows">
+    <div class="ab-row"><span class="mono" data-t="d2">2022 — 23, 2025 — now</span><div><b>Business Management</b><span data-t="u1">Westminster International University in Tashkent · Year 2</span></div></div>
+    <div class="ab-row"><span class="mono">2024 — 2025</span><div><b>Business Administration</b><span data-t="u2">Harbin Institute of Technology, Shenzhen · 1-year study</span></div></div>
+   </div></section>
+  <section class="ab-sec"><span class="lbl" data-t="la">03. Languages</span>
+   <div class="langs"><div><b data-t="en">English</b><span class="mono" data-t="fl">Fluent</span></div><div><b data-t="ru">Russian</b><span class="mono" data-t="na">Native</span></div><div><b data-t="uz">Uzbek</b><span class="mono" data-t="go">Good</span></div><div><b data-t="zh">Chinese</b><span class="mono" data-t="ba">Basic</span></div></div>
+  </section>
+ </div>
+</main>
+
+
+<!-- ============ CONTACT ============ -->
+<main class="view" id="v-contact">
+ <div class="w">
+  <div class="ct-top"><h1 class="ct-h">Let's<br><em>talk</em></h1>
+   <div class="ct-meta mono"><span data-t="tz3">Tashkent, Uzbekistan</span><span id="clock">—</span><span style="color:var(--acc)" data-t="open">● Open to projects</span></div></div>
+  <div class="ct-list">
+   <a class="ct-row" href="https://t.me/mhsm_ft" target="_blank" rel="noopener"><span class="mono">01 · Telegram</span><b>@mhsm_ft</b><span class="ar">↗</span></a>
+   <button class="ct-row" data-copy="makhsum.yunusov@gmail.com"><span class="mono"><span data-t="email">02 · Email</span> <span class="ok"></span></span><b>makhsum.yunusov<wbr>@gmail.com</b><span class="ar">⧉</span></button>
+   <a class="ct-row" href="tel:+998950300750"><span class="mono" data-t="phone">03 · Phone</span><b>+998 95 030 07 50</b><span class="ar">↗</span></a>
+  </div>
+  <div class="ct-bottom">
+   <div><span class="mono" style="color:var(--mute)" data-t="wid">What I do</span><b data-t="widv">Product films · Ads · Web visuals</b></div>
+   <div><span class="mono" style="color:var(--mute)" data-t="fast">Fastest reply</span><b>Telegram</b></div>
+   <div><span class="mono" style="color:var(--mute)">CV</span><b><a href="media/cv.pdf" download="Makhsum_Yunusov_CV.pdf" style="color:inherit" data-t="dlpdf">Download PDF ↓</a></b></div>
+  </div>
+ </div>
+</main>
+
+<!-- ============ PROJECT VIEW ============ -->
+<main class="view" id="v-proj">
+ <div class="w">
+  <div class="pv">
+   <div class="side">
+    <div><button class="see" id="pback" data-t="back">Back to work</button>
+     <h1 id="ptitle"></h1>
+     <div class="mono" id="pcat" style="color:var(--acc)"></div>
+     <p class="d" id="pdesc"></p><div class="plinks" id="plinks"></div></div>
+    <div class="idx"><button id="pprev" aria-label="Previous project">←</button><span class="mono" id="pnum"></span><button id="pnext" aria-label="Next project">→</button></div>
+   </div>
+   <div class="stage" id="stage"><video class="m" id="pmedia" muted loop playsinline autoplay></video></div>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+ </div>
+</main>
+
 <script>
-const T={en:{"0": "Product &amp; 3D", "1": "Ads", "2": "Fintech", "3": "Web", "4": "Invitations", "5": "Contact", "6": "Creative AI Designer", "7": "Product films, website hero loops and app motion, built from still frame to final cut with AI video, 3D and compositing. Based in Tashkent.", "8": "Product film &amp; 3D", "9": "Product films, renders and app motion.", "10": "Electric toothbrush brand", "11": "Agency project · 2026", "12": "A product film: a camera move that dives into the brush head and through the bristles on a clean white field, ending on white to hand off to the next section of the client's site. Made with AI video from product renders, finish matched to the real brush. I also animated the app's face-scan screens and made short product motion clips.", "13": "Product render", "14": "Teeth scan", "15": "Film: close-up", "16": "App: face scan", "17": "Product motion", "18": "App: face scan", "19": "Ads &amp; social video", "20": "Reels and short spots for brands, generated, rendered in 3D and edited.", "21": "Property lender, UK", "22": "Agency project · 2026", "23": "A crane stacks a London house storey by storey while a counter runs down to “approval in 10 days”. Two Blender pieces: a tiled wall and a bathroom wall where tiles flip to show the hook, the offer and the logo. Modelled, lit and rendered in Cycles, graded in DaVinci.", "24": "AI video, edit", "25": "Tile flip, Blender", "26": "Bathroom, Blender", "27": "Retail &amp; brand spots", "28": "Agency projects · 2026", "29": "A 15-second spot for an electronics retailer's one-day sale: a pile of old phones rings, the camera pushes in to the one new phone, then the frame blurs into the −70% offer (footage, sound design and edit). A daytime remake of a night-city suitcase reel with the brand's stickers landing on the case. And a reel for the agency itself: a climber hanging a banner off a skyscraper.", "30": "Retail sale spot, 15s", "31": "Suitcase reel", "32": "Agency brand reel", "33": "Fintech motion", "34": "Static key visuals for financial brands turned into short loops.", "35": "Cards, stats and logos", "36": "Agency projects · 2026", "37": "A card spinning out of a light portal and orbiting a dark globe, a stat card sliding over a field of partner cards, and a logo of chrome spheres that dissolve into water and reassemble.", "38": "Card from a portal", "39": "Cards around a globe", "40": "Stat slide for a carousel", "41": "Logo animation", "42": "Web design", "43": "Websites I designed and built.", "44": "Osborn", "45": "Personal concept · 2026", "46": "A founder website for a fictional tech magnate: editorial white layout, oversized portraits cut out on white, smooth scroll and reveal motion, an audio bar and a full numbers, values and ventures structure. I designed it, generated and retouched the imagery, and built the page.", "47": "First version, full page", "48": "Final version, desktop scroll", "49": "Invitations", "50": "Wedding invitations: motion invitations to send in messengers, and invitation websites.", "51": "Invitated", "52": "Own studio · 2026", "53": "My own wedding invitation studio. The website opens on a night sky the guest flies through into a veil on a seaside terrace; the date unlocks when you hold its rosette, the day's programme draws itself along a vine, a map flies over Tashkent down to the venue, and a dress code, RSVP and countdown close it. Design, generated scenes, illustration and motion are mine; the site is built with Claude Code.", "54": "Invitation website, mobile", "55": "Envelope invitation, EN and UZ", "56": "Scroll invitation", "57": "Seashell invitation", "58": "Peacock invitation", "59": "Client project · 2026", "60": "A motion invitation for another studio: peacock feathers part into an ornate arch where the card text sits.", "61": "Peacock invitation", "62": "Happy to collaborate.", "64": "Tashkent, Uzbekistan", "65": "Product film"},ru:{"0": "Продукт и 3D", "1": "Реклама", "2": "Финтех", "3": "Сайты", "4": "Приглашения", "5": "Контакты", "6": "Creative AI Designer", "7": "Продуктовые ролики, hero-видео для сайтов и анимация приложений — от первого кадра до финального монтажа: AI-видео, 3D и композитинг. Ташкент.", "8": "Продуктовые ролики и 3D", "9": "Продуктовые ролики, рендеры и анимация приложений.", "10": "Бренд электрических зубных щёток", "11": "Проект агентства · 2026", "12": "Продуктовый ролик: камера ныряет в головку щётки и проходит сквозь щетину на чистом белом фоне, а в конце уходит в белое, чтобы перейти в следующий блок сайта клиента. Сделано AI-видео на основе продуктовых рендеров, фактура подогнана под настоящую щётку. Также анимировал экраны приложения со сканом лица и сделал короткие ролики с продуктом.", "13": "Продуктовый рендер", "14": "Скан зубов", "15": "Ролик: крупный план", "16": "Приложение: скан лица", "17": "Продукт в движении", "18": "Приложение: скан лица", "19": "Реклама и соцсети", "20": "Рилсы и короткие ролики для брендов: генерация, 3D-рендер и монтаж.", "21": "Ипотечный кредитор, Великобритания", "22": "Проект агентства · 2026", "23": "Кран этаж за этажом собирает лондонский дом, а счётчик отсчитывает до «одобрения за 10 дней». Две работы в Blender: стена из плитки и стена ванной, где плитки переворачиваются и показывают хук, оффер и логотип. Моделинг, свет и рендер в Cycles, грейдинг в DaVinci.", "24": "AI-видео, монтаж", "25": "Переворот плитки, Blender", "26": "Ванная, Blender", "27": "Ритейл и брендовые ролики", "28": "Проекты агентства · 2026", "29": "15-секундный ролик для однодневной распродажи магазина электроники: звонит куча старых телефонов, камера наезжает на единственный новый, затем кадр размывается в оффер −70% (генерация, саунд-дизайн и монтаж). Дневной ремейк ночного ролика с чемоданом, на который прилетают стикеры бренда. И ролик для самого агентства: альпинист вешает баннер на небоскрёб.", "30": "Ролик распродажи, 15 с", "31": "Ролик с чемоданом", "32": "Ролик агентства", "33": "Финтех-анимация", "34": "Статичные ключевые визуалы финансовых брендов, превращённые в короткие лупы.", "35": "Карты, цифры и логотипы", "36": "Проекты агентства · 2026", "37": "Карта вылетает из светового портала и кружит вокруг тёмного глобуса, карточка с цифрой скользит над полем карточек партнёров, а логотип из хромовых шаров растворяется в воде и собирается обратно.", "38": "Карта из портала", "39": "Карты вокруг глобуса", "40": "Слайд с цифрой для карусели", "41": "Анимация логотипа", "42": "Веб-дизайн", "43": "Сайты, которые я спроектировал и сверстал.", "44": "Osborn", "45": "Личный концепт · 2026", "46": "Сайт основателя для вымышленного техномагната: белая редакционная вёрстка, крупные портреты на белом, плавный скролл и анимации появления, аудиоплеер и полная структура с цифрами, ценностями и проектами. Дизайн, генерация и ретушь изображений и вёрстка — мои.", "47": "Первая версия, вся страница", "48": "Финальная версия, скролл на десктопе", "49": "Приглашения", "50": "Свадебные приглашения: анимированные приглашения для мессенджеров и сайты-приглашения.", "51": "Invitated", "52": "Собственная студия · 2026", "53": "Моя студия свадебных приглашений. Сайт открывается ночным небом, сквозь которое гость пролетает к фате на террасе у моря; дата открывается, если зажать розетку, программа дня рисуется вдоль лозы, карта пролетает над Ташкентом к месту торжества, а в конце дресс-код, RSVP и обратный отсчёт. Дизайн, сгенерированные сцены, иллюстрации и анимация — мои; сайт собран с Claude Code.", "54": "Сайт-приглашение, мобильная версия", "55": "Приглашение-конверт, EN и UZ", "56": "Приглашение-свиток", "57": "Приглашение-ракушка", "58": "Приглашение с павлином", "59": "Клиентский проект · 2026", "60": "Анимированное приглашение для другой студии: перья павлина расходятся в резную арку, где стоит текст приглашения.", "61": "Приглашение с павлином", "62": "Буду рад сотрудничеству.", "64": "Ташкент, Узбекистан", "65": "Продуктовый ролик"},uz:{"0": "Mahsulot va 3D", "1": "Reklama", "2": "Fintex", "3": "Saytlar", "4": "Taklifnomalar", "5": "Aloqa", "6": "Creative AI Designer", "7": "Mahsulot roliklari, saytlar uchun hero-videolar va ilova animatsiyalari — birinchi kadrdan yakuniy montajgacha: AI-video, 3D va kompozitsiya. Toshkent.", "8": "Mahsulot roliklari va 3D", "9": "Mahsulot roliklari, renderlar va ilova animatsiyasi.", "10": "Elektr tish cho‘tkalari brendi", "11": "Agentlik loyihasi · 2026", "12": "Mahsulot roligi: kamera toza oq fonda cho‘tka boshchasiga sho‘ng‘iydi va tuklar orasidan o‘tadi, oxirida mijoz saytining keyingi bo‘limiga o‘tish uchun oq rangga chiqadi. Mahsulot renderlari asosida AI-video bilan yaratilgan, tekstura haqiqiy cho‘tkaga moslangan. Yuz skani ilova ekranlarini ham animatsiya qildim va mahsulot bilan qisqa roliklar tayyorladim.", "13": "Mahsulot renderi", "14": "Tish skani", "15": "Rolik: yaqin plan", "16": "Ilova: yuz skani", "17": "Mahsulot harakatda", "18": "Ilova: yuz skani", "19": "Reklama va ijtimoiy tarmoqlar", "20": "Brendlar uchun rilslar va qisqa roliklar: generatsiya, 3D-render va montaj.", "21": "Ipoteka kreditori, Buyuk Britaniya", "22": "Agentlik loyihasi · 2026", "23": "Kran London uyini qavatma-qavat yig‘adi, hisoblagich esa «10 kunda tasdiqlash»gacha sanaydi. Blenderda ikkita ish: kafel devor va hammom devori, unda plitkalar aylanib, xuk, taklif va logotipni ko‘rsatadi. Modellashtirish, yorug‘lik va render Cycles’da, rang tuzatish DaVinci’da.", "24": "AI-video, montaj", "25": "Plitka aylanishi, Blender", "26": "Hammom, Blender", "27": "Riteyl va brend roliklari", "28": "Agentlik loyihalari · 2026", "29": "Elektronika do‘konining bir kunlik chegirmasi uchun 15 soniyalik rolik: eski telefonlar uyumi jiringlaydi, kamera yagona yangi telefonga yaqinlashadi, so‘ng kadr −70% taklifiga xiralashadi (generatsiya, ovoz dizayni va montaj). Tungi chamadon rolikining kunduzgi remeyki — chamadonga brend stikerlari yopishadi. Va agentlikning o‘zi uchun rolik: alpinist osmono‘par binoga banner osadi.", "30": "Chegirma roligi, 15 s", "31": "Chamadon roligi", "32": "Agentlik roligi", "33": "Fintex animatsiyasi", "34": "Moliyaviy brendlarning statik vizuallari qisqa luplarga aylantirildi.", "35": "Kartalar, raqamlar va logotiplar", "36": "Agentlik loyihalari · 2026", "37": "Karta yorug‘lik portalidan uchib chiqib, qorong‘i globus atrofida aylanadi; raqamli karta hamkorlar kartalari ustidan sirpanadi; xrom sharlardan iborat logotip suvga eriydi va qayta yig‘iladi.", "38": "Portaldan karta", "39": "Globus atrofidagi kartalar", "40": "Karusel uchun raqamli slayd", "41": "Logotip animatsiyasi", "42": "Veb-dizayn", "43": "Men loyihalab, yig‘gan saytlar.", "44": "Osborn", "45": "Shaxsiy konsept · 2026", "46": "Xayoliy texnomagnat uchun asoschi sayti: oq tahririy maket, oq fondagi yirik portretlar, silliq skroll va paydo bo‘lish animatsiyalari, audiopleer hamda raqamlar, qadriyatlar va loyihalar tuzilmasi. Dizayn, rasmlarni generatsiya va retush qilish hamda sahifani yig‘ish — meniki.", "47": "Birinchi versiya, to‘liq sahifa", "48": "Yakuniy versiya, desktopda skroll", "49": "Taklifnomalar", "50": "To‘y taklifnomalari: messenjerlar uchun animatsion taklifnomalar va taklifnoma-saytlar.", "51": "Invitated", "52": "Shaxsiy studiya · 2026", "53": "To‘y taklifnomalari bo‘yicha o‘z studiyam. Sayt tungi osmon bilan ochiladi, mehmon u orqali dengiz bo‘yidagi terrasadagi fataga uchib boradi; sana rozetkani bosib turganda ochiladi, kun dasturi tok novdasi bo‘ylab chiziladi, xarita Toshkent ustidan to‘yxonagacha uchadi, oxirida dress-kod, RSVP va teskari sanoq. Dizayn, generatsiya qilingan sahnalar, illyustratsiya va animatsiya — meniki; sayt Claude Code bilan yig‘ilgan.", "54": "Taklifnoma-sayt, mobil", "55": "Konvert-taklifnoma, EN va UZ", "56": "O‘ram-taklifnoma", "57": "Chig‘anoq-taklifnoma", "58": "Tovus taklifnomasi", "59": "Mijoz loyihasi · 2026", "60": "Boshqa studiya uchun animatsion taklifnoma: tovus patlari ochilib, taklifnoma matni joylashgan naqshli ravoqqa aylanadi.", "61": "Tovus taklifnomasi", "62": "Hamkorlikdan xursand bo‘laman.", "64": "Toshkent, O‘zbekiston", "65": "Mahsulot roligi"}};
-function setLang(l){if(!T[l])l='en';document.documentElement.lang=l;
- document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i]??T.en[e.dataset.i];if(v!=null)e.innerHTML=v});
- document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- try{localStorage.setItem('lang',l)}catch(e){}}
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-let L='en';try{L=localStorage.getItem('lang')||''}catch(e){}
-if(!L){const n=(navigator.language||'').slice(0,2);L=n==='ru'?'ru':n==='uz'?'uz':'en'}
-setLang(L);
-/* native smooth anchors */
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();el.scrollIntoView({behavior:'smooth'})}));
-</script>
-<script>
-(function(){const pre=document.querySelector('.pre');if(!pre||matchMedia('(prefers-reduced-motion: reduce)').matches){pre&&pre.remove();return}
-document.body.classList.add('loading');
-{const im=new Image();im.onload=im.onerror=()=>pre.classList.add('ready');im.src='media/pre_statue.webp';if(im.complete)pre.classList.add('ready')}
-const bar=pre.querySelector('.pre-bar b'),num=pre.querySelector('.pre-num');
-let ready=false,p=0;const t0=performance.now(),MIN=1400,MAX=5000;
-const v=document.querySelector('.hero video');
-function ok(){ready=true}
-addEventListener('load',ok);if(v){v.addEventListener('canplaythrough',ok,{once:true})}
-setTimeout(ok,MAX);
-(function tick(now){const el=now-t0;const target=ready&&el>MIN?100:Math.min(90,el/MAX*100+el/MIN*40);
-p+=(target-p)*0.12;if(target===100&&p>99.4)p=100;
-bar.style.transform='scaleX('+(p/100)+')';num.textContent=Math.round(p);
-if(p<100)requestAnimationFrame(tick);else setTimeout(()=>window.__preChoose&&window.__preChoose(),250)})(t0);
-})();</script><script>
-(function(){const nb=document.querySelector('.navbar');if(!nb)return;let last=scrollY,acc=0;
-addEventListener('scroll',()=>{const y=scrollY,d=y-last;last=y;
- if(y<120){nb.classList.remove('hide');acc=0;return}
- acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;
- if(acc>12)nb.classList.add('hide');else if(acc<-12)nb.classList.remove('hide');},{passive:true});
-document.querySelectorAll('.navbar a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>nb.classList.add('hide'),50)));
-})();</script><script>
-(function(){
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const foot=document.querySelector('.foot'),wrap=document.querySelector('.page-wrap'),prog=document.querySelector('.ux-progress');
-/* footer: uncover + circle */
-function fu(){const b=wrap.getBoundingClientRect().bottom,vh=innerHeight;
- if(b<vh-40){foot.classList.add('open');document.body.classList.add('foot-on')}else if(b>=vh-1){foot.classList.remove('open');document.body.classList.remove('foot-on')}
- const max=document.documentElement.scrollHeight-vh;prog.style.transform='scaleX('+(max>0?scrollY/max:0)+')';}
-let fq=false;addEventListener('scroll',()=>{if(!fq){fq=true;requestAnimationFrame(()=>{fq=false;fu()})}},{passive:true});addEventListener('resize',fu);fu();
-if(red)return;
-/* reveal */
-const sel=[['.chead h2','rv-h'],['.chead p','rv'],['.phead h3','rv-h'],['.phead .meta','rv'],['.phead p','rv'],['.links','rv'],['figure','rv'],['.hero h1','rv-h'],['.hero .role','rv'],['.hero .lede','rv'],['.hero .contact','rv'],['.hero video','rv'],['.foot h2','rv-h'],['.foot .contact','rv']];
-const els=[];sel.forEach(([q,c])=>document.querySelectorAll(q).forEach(e=>{e.classList.add(c);els.push(e)}));
-document.querySelectorAll('.grid3,.phones,.grid2').forEach(g=>[...g.children].forEach((f,i)=>f.style.setProperty('--d',(i%4)*0.09+'s')));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-els.forEach(e=>io.observe(e));
-const reF=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{});
-/* footer content shows when circle opens */
-new MutationObserver(()=>{if(foot.classList.contains('open'))setTimeout(()=>foot.querySelectorAll('.rv,.rv-h').forEach(e=>e.classList.add('in')),350);else foot.querySelectorAll('.rv,.rv-h').forEach(e=>e.classList.remove('in'))}).observe(foot,{attributes:true,attributeFilter:['class']});
-foot.querySelectorAll('.rv,.rv-h').forEach(e=>io.unobserve(e));
-/* nav current section */
-const links=[...document.querySelectorAll('.top nav a[href^="#"]')];
-const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('section[id],footer[id]').forEach(s=>secIO.observe(s));
-/* cursor */
-if(matchMedia('(pointer:fine)').matches){const c=document.querySelector('.ux-cursor');let x=-100,y=-100,cx=x,cy=y;
- addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c.classList.add('on')},{passive:true});
- document.addEventListener('mouseleave',()=>c.classList.remove('on'));
- let run=false;function t(){cx+=(x-cx)*0.25;cy+=(y-cy)*0.25;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(Math.abs(x-cx)+Math.abs(y-cy)>0.3)requestAnimationFrame(t);else run=false}
- addEventListener('mousemove',()=>{if(!run){run=true;requestAnimationFrame(t)}},{passive:true});
- document.querySelectorAll('figure').forEach(f=>{f.addEventListener('mouseenter',()=>{c.classList.add('big')});f.addEventListener('mouseleave',()=>{c.classList.remove('big')})});
- document.querySelectorAll('a,button').forEach(a=>{a.addEventListener('mouseenter',()=>c.classList.add('link'));a.addEventListener('mouseleave',()=>c.classList.remove('link'))});
- /* magnetic */
- document.querySelectorAll('.tg,.langs button,.links a').forEach(m=>{m.classList.add('mag');
-  m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.25}px,${(e.clientY-r.top-r.height/2)*0.35}px)`});
-  m.addEventListener('mouseleave',()=>m.style.transform='')});
+const T={
+en:{close:'Close',tzline:'Tashkent · GMT+5',cvpdf:'Download CV · PDF',m1:'Product films',m2:'Hero loops',m3:'3D · Motion',m4:'Tashkent, UZ',l1:'01. Categories',seeall:'See all',hint1:'Drag to flip · click to open',l2:'02. All work',hint2:'Drag to spin · click to open',l3:'03. Contact',happy:'Happy to<br>collaborate',touch:'Get in touch',tz2:'(Tashkent, UZ)',
+abst:'Creative AI designer. I make <em>product films</em>, ads and web visuals with AI, 3D and motion.',
+abp:'I work at Eloqwnt, a strategy-led design agency from Dubai, in the Tashkent office. Before design I worked in international logistics and education, so I am used to clients, deadlines and remote teams. I study Business Management at Westminster International University in Tashkent and work in English, Russian and Uzbek.',
+dlcv:'Download CV',contact:'Contact',seework:'See work',ex:'01. Experience',ed:'02. Education',la:'03. Languages',d1:'Apr 2026 — now',e1:'Eloqwnt · strategy-led design agency, Dubai · Tashkent office',e2:'K3 Hauler · US car-hauling logistics',e3:'Result School · Tashkent',d2:'2022 — 23, 2025 — now',u1:'Westminster International University in Tashkent · Year 2',u2:'Harbin Institute of Technology, Shenzhen · 1-year study',
+bul:'<li>Visual content for brands in retail, fintech, real estate and healthcare: social posts, short videos, website visuals</li><li>From brief to drafts, revisions and final delivery on deadline</li><li>Images, video and 3D with AI tools, Blender, Figma and DaVinci Resolve</li>',
+en:'English',ru:'Russian',uz:'Uzbek',zh:'Chinese',fl:'Fluent',na:'Native',go:'Good',ba:'Basic',tz3:'Tashkent, Uzbekistan',open:'● Open to projects',email:'02 · Email',phone:'03 · Phone',wid:'What I do',widv:'Product films · Ads · Web visuals',fast:'Fastest reply',dlpdf:'Download PDF ↓',back:'Back to work',
+works:'works',projects:'projects',all:'All',opensite:'Open site ↗',copied:'· copied',son:'Enter with sound',soff:'Without sound',sndon:'Sound on',sndoff:'Sound off'},
+ru:{close:'Закрыть',tzline:'Ташкент · GMT+5',cvpdf:'Скачать CV · PDF',m1:'Продуктовые ролики',m2:'Hero-видео',m3:'3D · Моушн',m4:'Ташкент, UZ',l1:'01. Категории',seeall:'Смотреть все',hint1:'Тяни — листать · клик — открыть',l2:'02. Все работы',hint2:'Крути · клик — открыть',l3:'03. Контакты',happy:'Буду рад<br>сотрудничеству',touch:'Связаться',tz2:'(Ташкент, UZ)',
+abst:'Креативный AI-дизайнер. Делаю <em>продуктовые ролики</em>, рекламу и визуал для сайтов с помощью AI, 3D и моушна.',
+abp:'Работаю в Eloqwnt — дизайн-агентстве из Дубая, в ташкентском офисе. До дизайна работал в международной логистике и образовании, поэтому привык к клиентам, дедлайнам и удалённым командам. Учусь на Business Management в Westminster International University in Tashkent, работаю на английском, русском и узбекском.',
+dlcv:'Скачать CV',contact:'Контакты',seework:'Работы',ex:'01. Опыт',ed:'02. Образование',la:'03. Языки',d1:'Апр 2026 — сейчас',e1:'Eloqwnt · дизайн-агентство, Дубай · офис в Ташкенте',e2:'K3 Hauler · логистика автовозов, США',e3:'Result School · Ташкент',d2:'2022 — 23, 2025 — сейчас',u1:'Westminster International University in Tashkent · 2 курс',u2:'Harbin Institute of Technology, Шэньчжэнь · 1 год обучения',
+bul:'<li>Визуал для брендов в ритейле, финтехе, недвижимости и медицине: посты, короткие видео, визуал для сайтов</li><li>От брифа через драфты и правки до финальной сдачи в срок</li><li>Изображения, видео и 3D в AI-инструментах, Blender, Figma и DaVinci Resolve</li>',
+en:'Английский',ru:'Русский',uz:'Узбекский',zh:'Китайский',fl:'Свободно',na:'Родной',go:'Хорошо',ba:'Базовый',tz3:'Ташкент, Узбекистан',open:'● Открыт к проектам',email:'02 · Почта',phone:'03 · Телефон',wid:'Чем занимаюсь',widv:'Продуктовые ролики · Реклама · Сайты',fast:'Быстрее всего отвечаю',dlpdf:'Скачать PDF ↓',back:'Ко всем работам',
+works:'работ',projects:'проектов',all:'Все',opensite:'Открыть сайт ↗',copied:'· скопировано',son:'Войти со звуком',soff:'Без звука',sndon:'Звук вкл',sndoff:'Звук выкл'},
+uz:{close:'Yopish',tzline:'Toshkent · GMT+5',cvpdf:'CV yuklab olish · PDF',m1:'Mahsulot roliklari',m2:'Hero-videolar',m3:'3D · Motion',m4:'Toshkent, UZ',l1:'01. Kategoriyalar',seeall:'Hammasi',hint1:'Torting — almashadi · bosing — ochiladi',l2:'02. Barcha ishlar',hint2:'Aylantiring · bosing — ochiladi',l3:'03. Aloqa',happy:'Hamkorlikka<br>tayyorman',touch:'Bog‘lanish',tz2:'(Toshkent, UZ)',
+abst:'Kreativ AI-dizayner. AI, 3D va motion yordamida <em>mahsulot roliklari</em>, reklama va saytlar uchun vizual yarataman.',
+abp:'Dubaydagi Eloqwnt dizayn agentligining Toshkent ofisida ishlayman. Dizayndan oldin xalqaro logistika va ta’lim sohasida ishlaganman, shuning uchun mijozlar, muddatlar va masofaviy jamoalar bilan ishlashga o‘rganganman. Westminster International University in Tashkent’da Business Management yo‘nalishida o‘qiyman, ingliz, rus va o‘zbek tillarida ishlayman.',
+dlcv:'CV yuklab olish',contact:'Aloqa',seework:'Ishlar',ex:'01. Tajriba',ed:'02. Ta’lim',la:'03. Tillar',d1:'Apr 2026 — hozir',e1:'Eloqwnt · dizayn agentligi, Dubay · Toshkent ofisi',e2:'K3 Hauler · AQShda avtovoz logistikasi',e3:'Result School · Toshkent',d2:'2022 — 23, 2025 — hozir',u1:'Westminster International University in Tashkent · 2-kurs',u2:'Harbin Institute of Technology, Shenzhen · 1 yillik ta’lim',
+bul:'<li>Riteyl, fintech, ko‘chmas mulk va tibbiyot brendlari uchun vizual: postlar, qisqa videolar, saytlar uchun vizual</li><li>Brifdan qoralama va tuzatishlar orqali yakuniy natijani muddatida topshirish</li><li>AI vositalari, Blender, Figma va DaVinci Resolve’da tasvir, video va 3D</li>',
+en:'Ingliz',ru:'Rus',uz:'O‘zbek',zh:'Xitoy',fl:'Erkin',na:'Ona tili',go:'Yaxshi',ba:'Boshlang‘ich',tz3:'Toshkent, O‘zbekiston',open:'● Loyihalarga ochiqman',email:'02 · Email',phone:'03 · Telefon',wid:'Nima qilaman',widv:'Mahsulot roliklari · Reklama · Saytlar',fast:'Tezroq javob',dlpdf:'PDF yuklab olish ↓',back:'Barcha ishlarga',
+works:'ish',projects:'loyiha',all:'Hammasi',opensite:'Saytni ochish ↗',copied:'· nusxalandi',son:'Ovoz bilan kirish',soff:'Ovozsiz',sndon:'Ovoz yoq',sndoff:'Ovoz o‘ch'}};
+const CATS=[
+ {k:'product',img:'cover_1',n:'Product & 3D',s:'Product',cover:'toothfairy_film',d:{en:'Product films, renders and app motion for an electric toothbrush brand.',ru:'Продуктовые ролики, рендеры и анимация приложения для бренда электрических щёток.',uz:'Elektr tish cho‘tkasi brendi uchun mahsulot roliklari, renderlar va ilova animatsiyasi.'}},
+ {k:'ads',img:'cover_2',n:'Ads & Social',s:'Ads',cover:'gogo_tiles',d:{en:'Reels and short spots for brands: generated, rendered in 3D and edited.',ru:'Рилсы и короткие ролики для брендов: генерация, 3D-рендер и монтаж.',uz:'Brendlar uchun rilslar va qisqa roliklar: generatsiya, 3D render va montaj.'}},
+ {k:'fintech',img:'cover_3',n:'Fintech',s:'Fintech',cover:'moneliq_portal',d:{en:'Static key visuals for financial brands turned into short loops.',ru:'Статичные ключевые визуалы финансовых брендов, превращённые в короткие лупы.',uz:'Moliyaviy brendlarning statik vizuallari qisqa loop-videolarga aylantirildi.'}},
+ {k:'web',img:'cover_4',n:'Web',s:'Web',cover:'osborn_scroll',d:{en:'Websites I designed and built.',ru:'Сайты, которые я спроектировал и собрал.',uz:'Men loyihalab, yig‘gan saytlar.'}},
+ {k:'inv',img:'cover_5',n:'Invitations',s:'Invites',cover:'invitated_mono',d:{en:'Wedding invitations: motion invitations for messengers and invitation websites.',ru:'Свадебные приглашения: анимированные — для мессенджеров, и сайты-приглашения.',uz:'To‘y taklifnomalari: messenjerlar uchun animatsion taklifnomalar va taklifnoma-saytlar.'}}];
+// [file, title, cat, aspect, {en,ru,uz}, links]
+const WORK=[
+ ['toothfairy_film','Toothfairy','product',1.8,{en:'Product film: the camera dives into the brush head through the bristles on a clean white field and ends on white.',ru:'Продуктовый ролик: камера ныряет в головку щётки сквозь щетину на белом фоне и уходит в белое.',uz:'Mahsulot roligi: kamera oq fonda cho‘tka boshchasiga, tuklar orasidan sho‘ng‘iydi va oq rangda tugaydi.'}],
+ ['tf_brush_move','Brush motion','product',1,{en:'Short product loop: the brush turns slowly on a white field.',ru:'Короткий продуктовый луп: щётка медленно вращается на белом фоне.',uz:'Qisqa mahsulot loopi: cho‘tka oq fonda sekin aylanadi.'}],
+ ['tf_scan_1','Face scan','product',.475,{en:'App motion: a face-scan mesh appears over a smiling face.',ru:'Анимация приложения: сетка сканирования лица появляется поверх улыбки.',uz:'Ilova animatsiyasi: yuzni skanerlash to‘ri tabassum ustida paydo bo‘ladi.'}],
+ ['gogo_crane','GoGoProp crane','ads',.5625,{en:'A crane stacks a London house storey by storey while a counter runs down to approval in 10 days.',ru:'Кран этаж за этажом собирает лондонский дом, а счётчик идёт к одобрению за 10 дней.',uz:'Kran London uyini qavatma-qavat yig‘adi, hisoblagich esa 10 kunda tasdiqlashga qarab yuradi.'}],
+ ['gogo_tiles','Tile flip','ads',.5625,{en:'Blender: a patterned tile wall flips to reveal the message. Modelled, lit and rendered in Cycles.',ru:'Blender: стена из плитки переворачивается и открывает сообщение. Модель, свет и рендер в Cycles.',uz:'Blender: naqshli kafel devori aylanib, xabarni ochadi. Model, yorug‘lik va render Cycles’da.'}],
+ ['gogo_bath','GoGoProp bath','ads',.5625,{en:'Blender: bathroom wall tiles flip to show the hook, the offer and the logo.',ru:'Blender: плитки в ванной переворачиваются и показывают крючок, оффер и логотип.',uz:'Blender: vannaxona kafellari aylanib, ilmoq, taklif va logotipni ko‘rsatadi.'}],
+ ['mediapark','Mediapark','ads',.5625,{en:'15-second sale spot: a pile of old phones rings, the camera pushes in to the one new phone, then the −70% offer.',ru:'15-секундный ролик распродажи: звонит куча старых телефонов, камера наезжает на новый, затем оффер −70%.',uz:'15 soniyalik chegirma roligi: eski telefonlar jiringlaydi, kamera yangisiga yaqinlashadi, so‘ng −70% taklif.'}],
+ ['lette','Lette','ads',.5625,{en:'A daytime remake of a night-city suitcase reel with the brand’s stickers landing on the case.',ru:'Дневной ремейк ночного рилса с чемоданом: на него прилетают стикеры бренда.',uz:'Tungi shahar chamadon rilsining kunduzgi remeyki: chamadonga brend stikerlari yopishadi.'}],
+ ['eloq_banner','Eloqwnt','ads',.805,{en:'Agency brand reel: a climber unfurls a black banner high on a skyscraper.',ru:'Рилс агентства: альпинист разворачивает чёрный баннер на небоскрёбе.',uz:'Agentlik rilsi: alpinist osmono‘par binoda qora bannerni yoyadi.'}],
+ ['moneliq_portal','Moneliq portal','fintech',.75,{en:'A black card flies out of a violet light portal. Static key visual turned into a loop.',ru:'Чёрная карта вылетает из фиолетового светового портала. Статичный визуал превращён в луп.',uz:'Qora karta binafsha yorug‘lik portalidan uchib chiqadi. Statik vizual loopga aylantirildi.'}],
+ ['moneliq_globe','Moneliq globe','fintech',.75,{en:'Two cards orbit a dark globe.',ru:'Две карты кружат вокруг тёмного глобуса.',uz:'Ikki karta qorong‘i globus atrofida aylanadi.'}],
+ ['lmr_slide','LMR stat slide','fintech',.8,{en:'A stat card slides over a field of partner cards: a slide for a carousel.',ru:'Карточка с цифрой скользит над полем карточек партнёров: слайд для карусели.',uz:'Raqamli karta hamkor kartalari ustida sirpanadi: karusel uchun slayd.'}],
+ ['hisab_logo','Hisab','fintech',1.78,{en:'Logo animation: chrome spheres over dark water burst into droplets and re-form the logo.',ru:'Анимация логотипа: хромовые шары над тёмной водой рассыпаются на капли и снова собирают логотип.',uz:'Logo animatsiyasi: qorong‘i suv ustidagi xrom sharlar tomchilarga sochilib, logotipni qayta yig‘adi.'}],
+ ['osborn_scroll','Osborn','web',1.6,{en:'A founder website for a fictional tech magnate. I designed it, generated and retouched the imagery, and built the page.',ru:'Сайт основателя для вымышленного техномагната. Дизайн, генерация и ретушь картинок, вёрстка — мои.',uz:'Xayoliy texnomagnat uchun asoschi sayti. Dizayn, tasvirlar generatsiyasi va retushi, sahifani yig‘ish — menda.'},[['osborn-site.vercel.app','https://osborn-site.vercel.app']]],
+ ['invitated_mono','Invitated','inv',.46,{en:'My own invitation studio: the site opens on a night sky, a veil on a seaside terrace and a map flight over Tashkent.',ru:'Моя студия приглашений: сайт открывается ночным небом, фатой на террасе у моря и полётом карты над Ташкентом.',uz:'O‘z taklifnoma studiyam: sayt tungi osmon, dengiz bo‘yidagi terasadagi parda va Toshkent ustidan xarita parvozi bilan ochiladi.'},[['Sealed','https://invitated-sealed.vercel.app'],['Bow','https://invitated-bow.vercel.app']]],
+ ['envelope','Envelope','inv',.5625,{en:'A paper envelope opens to reveal the card. English and Uzbek versions.',ru:'Бумажный конверт открывается и показывает открытку. Версии на английском и узбекском.',uz:'Qog‘oz konvert ochilib, taklifnomani ko‘rsatadi. Ingliz va o‘zbek versiyalari.'}],
+ ['inv_scroll','Scroll invite','inv',.5625,{en:'A rolled scroll opens into a floral wedding card.',ru:'Свёрнутый свиток раскрывается в цветочную свадебную открытку.',uz:'O‘ralgan o‘ram gulli to‘y taklifnomasiga ochiladi.'}],
+ ['inv_shell','Shell invite','inv',.5625,{en:'A seashell opens over the sky and drops into the water with pearls.',ru:'Ракушка раскрывается на фоне неба и падает в воду с жемчугом.',uz:'Chig‘anoq osmon fonida ochilib, marvaridlar bilan suvga tushadi.'}],
+ ['inv_peacock','Peacock','inv',.5625,{en:'Client project for another studio: peacock feathers part into an ornate arch with the card text.',ru:'Проект для другой студии: перья павлина расходятся в резную арку с текстом приглашения.',uz:'Boshqa studiya uchun loyiha: tovus patlari taklifnoma matni bilan naqshli arkaga ochiladi.'}]];
+
+let LANG='en';try{LANG=localStorage.getItem('lang')||'en'}catch(e){}
+const t=k=>(T[LANG]&&T[LANG][k])??T.en[k];
+const pad=n=>String(n).padStart(2,'0'),catOf=k=>CATS.find(c=>c.k===k),cnt=k=>WORK.filter(w=>w[2]===k).length;
+const isTouch=matchMedia('(pointer:coarse)').matches;
+
+let lenis=null;try{lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}catch(e){}
+const DC=document.getElementById('dragc');
+addEventListener('pointermove',e=>{DC.style.left=e.clientX+'px';DC.style.top=e.clientY+'px'},{passive:true});
+function dragCursor(el){el.addEventListener('pointerenter',()=>DC.classList.add('on'));el.addEventListener('pointerleave',()=>DC.classList.remove('on'))}
+
+/* generic drag helper: no pointer capture until real movement, manual click detection */
+function draggable(el,{start,move,end,click}){
+ let down=false,sx=0,lx=0,moved=false,samples=[];
+ el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();down=true;moved=false;sx=lx=e.clientX;samples=[{x:e.clientX,t:performance.now()}];start&&start(e)});
+ addEventListener('pointermove',e=>{if(!down)return;if(e.buttons===0){fin(e);return}
+  const d=e.clientX-lx;lx=e.clientX;if(!moved&&Math.abs(e.clientX-sx)>6){moved=true}
+  const t=performance.now();samples.push({x:e.clientX,t});while(samples.length>2&&t-samples[0].t>90)samples.shift();
+  move&&move(d,e.clientX-sx,e)});
+ function fin(e){if(!down)return;down=false;const t=performance.now();while(samples.length>2&&t-samples[0].t>90)samples.shift();
+  const a=samples[0],b=samples[samples.length-1];const v=b&&a&&b.t>a.t?(b.x-a.x)/(b.t-a.t):0;
+  end&&end(v,moved);if(!moved&&click){const tg=document.elementFromPoint(e.clientX,e.clientY);click(tg)}}
+ addEventListener('pointerup',fin);addEventListener('pointercancel',e=>{if(down){down=false;end&&end(0,true)}});addEventListener('blur',()=>{if(down){down=false;end&&end(0,true)}});
 }
-})();</script><script>
-(function(){const vids=[...document.querySelectorAll('video')];
-vids.forEach(v=>{v.removeAttribute('autoplay');v.preload='none';v.muted=true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';const pr=v.play();if(pr)pr.catch(()=>{})}else{v.pause()}}),{rootMargin:'200px 0px'});
-vids.forEach(v=>io.observe(v));})();</script><script>
-/* gentle footer auto-complete */
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const wrap=document.querySelector('.page-wrap'),foot=document.querySelector('.foot');if(!wrap||!foot)return;
-let lastY=scrollY,dir=0,tmr=0,anim=0,busy=false;
-function cancel(){if(anim){cancelAnimationFrame(anim);anim=0;busy=false}}
-['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,cancel,{passive:true}));
-function settle(){if(busy)return;const vh=innerHeight,fh=foot.offsetHeight,b=wrap.getBoundingClientRect().bottom;
- const p=(vh-b)/fh; if(dir>0&&p>0.18&&p<0.97){const from=scrollY,to=document.documentElement.scrollHeight-vh,dist=to-from,dur=Math.min(900,420+dist*0.8),t0=performance.now();busy=true;
-  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);scrollTo(0,from+dist*e);if(k<1)anim=requestAnimationFrame(step);else{anim=0;busy=false}})(t0)}}
-addEventListener('scroll',()=>{const y=scrollY;if(!busy){dir=Math.sign(y-lastY)||dir}lastY=y;clearTimeout(tmr);tmr=setTimeout(settle,170)},{passive:true});
-})();</script><script>
-(function(){const pre=document.querySelector('.pre'),a=document.getElementById('bgm'),btn=document.querySelector('.music');
-const eq=btn.querySelector('.eq'),lab=btn.querySelector('.mlabel');let raf=0,playing=false;
-const L={en:['Enter with sound','Without sound','Sound on','Sound off'],ru:['Войти со звуком','Без звука','Звук вкл','Звук выкл'],uz:['Ovoz bilan kirish','Ovozsiz','Ovoz yoniq','Ovoz o‘chiq']};
-function lang(){return L[document.documentElement.lang]||L.en}
-function texts(){const t=lang();const on=pre&&pre.querySelector('[data-t=on]'),off=pre&&pre.querySelector('[data-t=off]');if(on)on.textContent=t[0];if(off)off.textContent=t[1];lab.textContent=playing?t[2]:t[3]}
-texts();document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setTimeout(texts,0)));
-function fade(to,ms){cancelAnimationFrame(raf);const from=a.volume,t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/ms);a.volume=from+(to-from)*(k*k*(3-2*k));if(k<1)raf=requestAnimationFrame(st);else if(to===0)a.pause()})(t0)}
-function on(){a.volume=0;const p=a.play();if(p)p.then(()=>fade(.55,1800)).catch(()=>{});playing=true;eq.classList.remove('flat');texts()}
-function off(){fade(0,700);playing=false;eq.classList.add('flat');texts()}
-btn.addEventListener('click',()=>playing?off():on());
-function exit(){pre.classList.remove('choosing');pre.classList.add('done');document.body.classList.remove('loading');setTimeout(()=>btn.classList.add('show'),700);setTimeout(()=>pre.remove(),1300)}
-window.__preChoose=function(){if(!pre)return;pre.classList.add('choosing');const b=pre.querySelector('.pre-choose .on');setTimeout(()=>b&&b.focus({preventScroll:true}),300)};
-if(pre){pre.querySelector('.pre-choose .on').addEventListener('click',()=>{on();exit()});pre.querySelector('.pre-choose .off').addEventListener('click',exit);}
-else btn.classList.add('show');
-})();</script></body>
+
+/* ---------- categories: squeeze flip ---------- */
+const CV=document.getElementById('cview'),N=CATS.length,mod=n=>((n%N)+N)%N;
+CV.innerHTML=[0,1,2].map(k=>`<div class="slot"><span class="brush"></span><div class="ph"><div class="lay a"><img alt=""><video muted loop playsinline preload="none"></video></div><div class="lay b"><img alt=""><video muted loop playsinline preload="none"></video></div></div><div class="nm"></div><div class="ct"></div></div>`).join('');
+const slots=[...CV.children].map(el=>({el,a:el.querySelector('.lay.a'),b:el.querySelector('.lay.b'),ai:-1,bi:-1}));
+function fill(lay,i){const c=CATS[i],im=lay.querySelector('img'),v=lay.querySelector('video');im.src=`media/${c.img}.jpg`;v.pause();v.removeAttribute('src');v.dataset.src=`media/${c.cover}.mp4`}
+let ci=0,cp=0,cpT=0,cDrag=false,cbase=0;
+const sw=()=>slots[0].el.offsetWidth||300;
+function cRender(){const dir=cp>=0?1:-1,q=Math.min(1,Math.abs(cp));
+ slots.forEach((s,k)=>{const cur=mod(ci+k),nx=mod(ci+k+dir);
+  if(s.ai!==cur){fill(s.a,cur);s.ai=cur}if(s.bi!==nx){fill(s.b,nx);s.bi=nx}
+  s.a.style.transformOrigin=dir>0?'left center':'right center';s.b.style.transformOrigin=dir>0?'right center':'left center';
+  s.a.style.transform=`scaleX(${1-q})`;s.b.style.transform=`scaleX(${q})`;
+  const show=q>.5?nx:cur,c=CATS[show];s.el.dataset.cat=c.k;s.el.querySelector('.nm').textContent=c.n;s.el.querySelector('.ct').textContent=`[ ${pad(show+1)} ]`;s.el.querySelector('.brush').textContent=`${pad(cnt(c.k))} ${t('works')}`});
+ const f=mod(ci+(q>.5?dir:0)),c0=CATS[f];document.getElementById('cdesc').innerHTML=`<b>${c0.n}</b>${c0.d[LANG]||c0.d.en}`;document.getElementById('cnum').textContent=`${pad(f+1)} / ${pad(N)}`}
+(function cLoop(){cp+=(cpT-cp)*(cDrag?.25:.1);
+ while(cp>=1&&cpT>=1){ci=mod(ci+1);cp-=1;cpT-=1;cbase-=1}while(cp<=-1&&cpT<=-1){ci=mod(ci-1);cp+=1;cpT+=1;cbase+=1}
+ if(!cDrag&&Math.abs(cpT-cp)<.0005)cp=cpT;cRender();requestAnimationFrame(cLoop)})();
+draggable(CV,{start:()=>{cDrag=true;cbase=cpT},
+ move:(d,dx)=>{cpT=cbase-dx/(sw()*2.4)},   // heavy: ~2.4 card widths of drag per flip
+ end:(v,moved)=>{cDrag=false;const fr=cpT-Math.floor(cpT);let t=Math.round(cpT);
+  if(Math.abs(v)>1.2){if(v<0&&fr>.12)t=Math.ceil(cpT);if(v>0&&fr<.88)t=Math.floor(cpT)}cpT=t},
+ click:tg=>{const sl=tg&&tg.closest('.slot');if(sl)openWork(sl.dataset.cat)}});
+dragCursor(CV);
+document.getElementById('cprev').onclick=()=>{cpT=Math.round(cpT)-1};document.getElementById('cnext').onclick=()=>{cpT=Math.round(cpT)+1};
+slots.forEach(s=>{s.el.addEventListener('pointerenter',()=>{if(cDrag||isTouch)return;const v=s.a.querySelector('video');if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});s.el.classList.add('play')});
+ s.el.addEventListener('pointerleave',()=>{s.el.classList.remove('play');s.a.querySelector('video').pause()})});
+
+/* ---------- all work strip: kinetic ---------- */
+const ST=document.getElementById('strip');
+ST.innerHTML=WORK.map((w,i)=>`<div class="sc" data-i="${i}"><span class="no">${pad(i+1)}</span><div class="md"><img src="media/${w[0]}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video></div><span class="vt">${w[1]}</span></div>`).join('');
+const scs=[...ST.children];let pos=[],widths=[],total=0,cur=0,tgt=0,vel=0,drift=0,sDrag=false,sHover=false,hold=0;
+function sLayout(){const H=Math.round(Math.min(Math.max(innerHeight*.66,380),640)*(innerWidth<900?.85:1));ST.style.setProperty('--sh',H+'px');
+ const pad_=18,title=innerWidth<900?62:84,mh=H-2*pad_-30;let x=0;pos=[];widths=[];
+ scs.forEach((c,i)=>{const ar=WORK[i][3];let mw=mh*ar,h=mh;const maxW=H*1.25;if(mw>maxW){mw=maxW;h=mw/ar}
+  const md=c.querySelector('.md');md.style.width=mw+'px';md.style.height=h+'px';const w=title+mw+pad_;c.style.width=w+'px';pos.push(x);widths.push(w);x+=w+12});
+ total=x}
+sLayout();addEventListener('resize',sLayout);
+(function sLoop(){const want=(sHover||sDrag||performance.now()<hold)?0:.6;drift+=(want-drift)*.03;
+ if(!sDrag){tgt+=vel;vel*=.955;if(Math.abs(vel)<.02)vel=0}tgt+=drift;
+ cur+=(tgt-cur)*.16;const W=ST.clientWidth;
+ scs.forEach((c,i)=>{let x=((pos[i]-cur)%total+total)%total;if(x>total-widths[i]-12)x-=total;
+  if(x>W+50||x+widths[i]<-50){c.style.visibility='hidden';return}c.style.visibility='';c.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`});
+ requestAnimationFrame(sLoop)})();
+draggable(ST,{start:()=>{sDrag=true;vel=0},move:d=>{tgt-=d},
+ end:(v,moved)=>{sDrag=false;vel=Math.max(-90,Math.min(90,-v*16.7));hold=performance.now()+1800},
+ click:tg=>{const c=tg&&tg.closest('.sc');if(c)openProj(+c.dataset.i)}});
+dragCursor(ST);
+ST.addEventListener('pointerenter',()=>sHover=true);ST.addEventListener('pointerleave',()=>{sHover=false;scs.forEach(c=>{c.classList.remove('play');c.querySelector('video').pause()})});
+ST.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();tgt+=e.deltaX;hold=performance.now()+1800}},{passive:false});
+scs.forEach((c,i)=>{c.addEventListener('pointerenter',()=>{if(sDrag||isTouch)return;const v=c.querySelector('video');if(!v.src)v.src=`media/${WORK[i][0]}.mp4`;v.play().catch(()=>{});c.classList.add('play')});
+ c.addEventListener('pointerleave',()=>{c.classList.remove('play');c.querySelector('video').pause()})});
+
+/* ---------- work page ---------- */
+const GR=document.getElementById('grid'),TB=document.getElementById('tabs');
+GR.innerHTML=WORK.map((w,i)=>`<div class="gi" data-i="${i}" data-cat="${w[2]}"><div class="md"><img src="media/${w[0]}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video></div><div class="cap"><b>${w[1]}</b><span class="mono" style="color:var(--mute)">${catOf(w[2]).n}</span></div></div>`).join('');
+function tabs(){TB.innerHTML=`<button data-f="all">${t('all')} [${WORK.length}]</button>`+CATS.map(c=>`<button data-f="${c.k}">${c.n} [${cnt(c.k)}]</button>`).join('')}tabs();
+let filter='all';
+function setFilter(f){filter=f;TB.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ GR.querySelectorAll('.gi').forEach(g=>g.classList.toggle('hid',f!=='all'&&g.dataset.cat!==f));
+ document.getElementById('wtitle').textContent=f==='all'?'Work':catOf(f).n;document.getElementById('wcount').textContent=`${pad(f==='all'?WORK.length:cnt(f))} · ${t('projects')}`}
+TB.onclick=e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.f)};
+GR.querySelectorAll('.gi').forEach(g=>{const v=g.querySelector('video'),i=+g.dataset.i;
+ g.addEventListener('pointerenter',()=>{if(isTouch)return;if(!v.src)v.src=`media/${WORK[i][0]}.mp4`;v.play().catch(()=>{})});
+ g.addEventListener('pointerleave',()=>v.pause());g.addEventListener('click',()=>openProj(i))});
+
+/* ---------- project view ---------- */
+let pi=0,list=WORK.map((_,i)=>i);
+const PM=document.getElementById('pmedia'),TH=document.getElementById('thumbs');
+TH.innerHTML=WORK.map((w,i)=>`<button data-i="${i}" aria-label="${w[1]}"><img src="media/${w[0]}.jpg" alt="" loading="lazy"></button>`).join('');
+function fillProj(i){pi=i;const w=WORK[i];PM.poster=`media/${w[0]}.jpg`;PM.src=`media/${w[0]}.mp4`;PM.play().catch(()=>{});
+ document.getElementById('ptitle').textContent=w[1];document.getElementById('pcat').textContent=catOf(w[2]).n;document.getElementById('pdesc').textContent=w[4][LANG]||w[4].en;const pl=document.getElementById('plinks');pl.innerHTML=(w[5]||[]).map(([n,u])=>`<a class="see" href="${u}" target="_blank" rel="noopener">${w[5].length>1?n+' ↗':t('opensite')}</a>`).join('');
+ document.getElementById('pnum').textContent=`${pad(i+1)} / ${pad(WORK.length)}`;
+ TH.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+ const tb=TH.querySelector(`[data-i="${i}"]`);TH.scrollTo({left:tb.offsetLeft-TH.clientWidth/2+tb.offsetWidth/2,behavior:'smooth'})}
+let swapping=false;
+function stepProj(n){if(swapping)return;swapping=true;const j=((pi+n)%WORK.length+WORK.length)%WORK.length;
+ PM.style.transformOrigin=n>0?'left center':'right center';PM.classList.add('sq');
+ setTimeout(()=>{fillProj(j);PM.style.transformOrigin=n>0?'right center':'left center';requestAnimationFrame(()=>{PM.classList.remove('sq');setTimeout(()=>swapping=false,320)})},320)}
+document.getElementById('pprev').onclick=()=>stepProj(-1);document.getElementById('pnext').onclick=()=>stepProj(1);
+TH.onclick=e=>{const b=e.target.closest('button');if(b){const j=+b.dataset.i;if(j!==pi)stepProj(j-pi)}};
+const STG=document.getElementById('stage');dragCursor(STG);
+draggable(STG,{end:(v,moved)=>{},move:()=>{},start:()=>{}});
+(()=>{let sx=0,dn=false;STG.addEventListener('pointerdown',e=>{dn=true;sx=e.clientX});addEventListener('pointerup',e=>{if(!dn)return;dn=false;const dx=e.clientX-sx;if(Math.abs(dx)>60)stepProj(dx<0?1:-1)})})();
+document.getElementById('pback').onclick=()=>openWork(filter);
+addEventListener('keydown',e=>{if(!document.getElementById('v-proj').classList.contains('on'))return;if(e.key==='ArrowRight')stepProj(1);if(e.key==='ArrowLeft')stepProj(-1);if(e.key==='Escape')openWork(filter)});
+
+/* ---------- views + curtain (band → full black → swap → reveal) ---------- */
+const views={home:document.getElementById('v-home'),work:document.getElementById('v-work'),proj:document.getElementById('v-proj'),about:document.getElementById('v-about'),contact:document.getElementById('v-contact')};
+function show(v,y=0){Object.entries(views).forEach(([k,el])=>el.classList.toggle('on',k===v));if(v!=='proj')PM.pause();
+ if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true})}else scrollTo(0,y)}
+const CUR=document.getElementById('cur'),SVG=document.getElementById('csvg'),BAND=document.getElementById('cband'),CMR=document.getElementById('cmr'),CTX=document.getElementById('ctext');
+let busy=false;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+function anim(ms,fn){return new Promise(r=>{const t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/ms);fn(p);p<1?requestAnimationFrame(f):r()})()})}
+async function go(label,swap){if(busy)return;busy=true;setM(false);
+ // Serotoninn-style: tall black panel drops from the top, word cut out near its bottom edge
+ const W=document.documentElement.clientWidth,H=Math.max(innerHeight,document.documentElement.clientHeight,(window.visualViewport||{}).height||0)+8,txt=label.toUpperCase(),bh=Math.min(H*.34,W*.3),PH=H+bh,fs=bh*.86;
+ SVG.setAttribute('viewBox',`0 0 ${W} ${PH}`);SVG.setAttribute('preserveAspectRatio','none');SVG.style.width=W+'px';SVG.style.height=PH+'px';SVG.style.bottom='auto';
+ CMR.setAttribute('width',W);CMR.setAttribute('height',PH);BAND.setAttribute('width',W);BAND.setAttribute('height',PH);BAND.setAttribute('y',0);
+ CTX.textContent=txt;CTX.setAttribute('font-size',fs);CTX.setAttribute('x',W/2);CTX.setAttribute('y',H+bh/2-bh*.04);
+ CTX.setAttribute('textLength',Math.min(W-40,fs*txt.length*.5));CTX.setAttribute('lengthAdjust','spacingAndGlyphs');CTX.setAttribute('fill-opacity',1);
+ const at=y=>{SVG.style.transform=`translate3d(0,${y}px,0)`};
+ at(-PH);CUR.classList.add('on');
+ const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eout=t=>1-Math.pow(1-t,4),ein=t=>t*t*t;
+ // 1) drops down; letters show the current page; eases into the bottom of the screen
+ await anim(900,p=>at(-PH+(PH-bh)*eout(p)));
+ // 2) short hold at the bottom
+ await new Promise(r=>setTimeout(r,220));
+ // 3) word slides out downward → screen fully black
+ await anim(420,p=>at(-bh+bh*ein(p)));
+ // 4) swap page behind solid black
+ swap&&swap();document.querySelector('.view.on')?.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:900,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+ await new Promise(r=>setTimeout(r,180));
+ // 5) black panel continues down and off, revealing the new page from the top
+ await anim(750,p=>at(H*eio(p)));
+ CUR.classList.remove('on');busy=false}
+
+function openWork(f='all'){go(f==='all'?'Work':catOf(f).s,()=>{setFilter(f);show('work')})}
+function openProj(i){go(WORK[i][1].split(' ')[0],()=>{fillProj(i);show('proj')})}
+function openHome(sel){go(sel==='contact'?'Contact':sel==='about'?'About':'Home',()=>{show('home');if(sel==='contact'){const y=document.getElementById('contact').getBoundingClientRect().top+scrollY-80;lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)}})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();const n=a.dataset.nav;
+ if(n==='work')openWork(a.dataset.cat||'all');else if(n==='about')go('About',()=>show('about'));else if(n==='home')openHome(a.dataset.k==='about'?'about':'home');else if(n==='contact')go('Contact',()=>show('contact'))});
+
+/* ---------- menu ---------- */
+document.getElementById('msub').innerHTML=CATS.map(c=>`<a data-nav="work" data-cat="${c.k}">${c.n}</a>`).join('');
+const M=document.getElementById('menu');
+function setM(v){M.classList.toggle('open',v);if(lenis){v?lenis.stop():lenis.start()}}
+document.getElementById('openM').onclick=()=>setM(true);document.getElementById('closeM').onclick=()=>setM(false);
+addEventListener('keydown',e=>e.key==='Escape'&&setM(false));
+M.querySelectorAll('li>a').forEach(a=>a.onmouseenter=()=>M.querySelectorAll('.pic>[data-k]').forEach(p=>p.classList.toggle('on',p.dataset.k===a.dataset.k)));
+
+/* letter roll + misc */
+function rollify(root=document){root.querySelectorAll('[data-r]').forEach(el=>{if(el.querySelector('.ch'))return;const t=el.textContent;el.textContent='';[...t].forEach((ch,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=ch===' '?' ':ch;s.dataset.c=s.textContent;s.style.transitionDelay=i*18+'ms';el.appendChild(s)})})}rollify();
+const nav=document.getElementById('nav');let ly=scrollY,tk=0;
+addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;nav.classList.toggle('hide',scrollY>ly&&scrollY>120);ly=scrollY})},{passive:true});
+document.addEventListener('dragstart',e=>e.preventDefault());document.addEventListener('selectstart',e=>e.preventDefault());
+setFilter('all');
+{const ck=document.getElementById('clock');const tick=()=>{ck.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit'})+' · GMT+5'};tick();setInterval(tick,30000)}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const ok=b.querySelector('.ok');try{await navigator.clipboard.writeText(b.dataset.copy);ok.textContent=t('copied')}catch(e){location.href='mailto:'+b.dataset.copy}setTimeout(()=>ok.textContent='',1800)}));
+
+{const t=['Figma','Blender','DaVinci Resolve','Higgsfield','Seedance','Kling','Nano Banana Pro','ElevenLabs'];const h=t.map(x=>`<span>${x}</span><i>✦</i>`).join('');document.getElementById('tick').innerHTML=h+h}
+/* hero: merge R (line 1) and I (line 2) into one continuous stroke — measured from real glyph pixels */
+function ink(ch,fs){const c=document.createElement('canvas'),w=Math.ceil(fs*1.2),h=Math.ceil(fs*1.6);c.width=w;c.height=h;const x=c.getContext('2d');
+ x.font=`400 ${fs}px Anton`;x.textBaseline='alphabetic';x.fillText(ch,0,fs);const d=x.getImageData(0,0,w,h).data;
+ let L=w,Rr=0,T=h,B=0;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){if(d[(y*w+xx)*4+3]>128){if(xx<L)L=xx;if(xx>Rr)Rr=xx;if(y<T)T=y;if(y>B)B=y}}
+ // stem of R: leftmost run on the bottom row
+ let sR=L;while(sR<w&&d[(B*w+sR)*4+3]>128)sR++;
+ return {L,R:Rr+1,T:T-fs,B:B+1-fs,stemR:sR}}   // T,B relative to baseline
+function mergeRI(){const h=document.getElementById('hh'),R=document.getElementById('hR'),I=document.getElementById('hI'),L2=document.getElementById('hl2'),br=document.getElementById('hbr');
+ I.style.marginLeft='0px';L2.style.top='0px';
+ const fs=parseFloat(getComputedStyle(h).fontSize),gR=ink('R',fs),gI=ink('I',fs);
+ const cx=document.createElement('canvas').getContext('2d');cx.font=`400 ${fs}px Anton`;const desc=cx.measureText('R').fontBoundingBoxDescent;
+ let r=R.getBoundingClientRect(),i=I.getBoundingClientRect();
+ I.style.marginLeft=((r.left+gR.L)-(i.left+gI.L))+'px';
+ i=I.getBoundingClientRect();const base1=r.bottom-desc,base2=i.bottom-desc;
+ L2.style.top=((base1+gR.B)-(base2+gI.T))+'px';
+ i=I.getBoundingClientRect();const b2=i.bottom-desc,hb=h.getBoundingClientRect();
+ // the I is drawn as one bar with exactly R's stem edges, starting inside R's stem: no seam, no step
+ const left=r.left+gR.L,width=gR.stemR-gR.L,top=base1+gR.B-fs*.2,bottom=b2+gI.B;
+ br.style.left=(left-hb.left)+'px';br.style.width=width+'px';br.style.top=(top-hb.top)+'px';br.style.height=(bottom-top)+'px';
+}
+document.fonts.load('400 100px Anton').then(()=>{mergeRI();setTimeout(mergeRI,300)});addEventListener('resize',mergeRI);
+
+/* ---------- language ---------- */
+function applyLang(l){LANG=T[l]?l:'en';try{localStorage.setItem('lang',LANG)}catch(e){}
+ document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(v==null)return;if(el.hasAttribute('data-r')){el.textContent=v;}else el.innerHTML=v});
+ rollify();document.querySelectorAll('.langsw button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+ tabs();setFilter(filter);if(views.proj.classList.contains('on'))fillProj(pi);setMusicLabel()}
+document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+
+/* ---------- music ---------- */
+const BGM=document.getElementById('bgm'),MB=document.getElementById('music');let soundOn=false,fadeT=0;
+function setMusicLabel(){MB.querySelector('.mlabel').textContent=t(soundOn?'sndon':'sndoff');MB.querySelector('.eq').classList.toggle('flat',!soundOn)}
+function fadeTo(v,ms=900){cancelAnimationFrame(fadeT);const v0=BGM.volume,t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/ms);BGM.volume=v0+(v-v0)*p;if(p<1)fadeT=requestAnimationFrame(f);else if(v===0)BGM.pause()})()}
+function setSound(on){soundOn=on;if(on){BGM.volume=0;BGM.play().then(()=>fadeTo(.55)).catch(()=>{soundOn=false;setMusicLabel()})}else fadeTo(0,600);setMusicLabel()}
+MB.addEventListener('click',()=>setSound(!soundOn));
+document.addEventListener('visibilitychange',()=>{if(!soundOn)return;document.hidden?BGM.pause():BGM.play().catch(()=>{})});
+
+/* ---------- preloader ---------- */
+(function(){const P=document.getElementById('pre');if(!P||matchMedia('(prefers-reduced-motion:reduce)').matches){P&&P.remove();MB.classList.add('show');return}
+ if(lenis)lenis.stop();document.documentElement.style.overflow='hidden';
+ const img=new Image();img.onload=()=>P.classList.add('ready');img.src='media/pre_statue.webp';
+ const assets=['media/me.webp',...CATS.map(c=>`media/${c.img}.jpg`),...WORK.slice(0,6).map(w=>`media/${w[0]}.jpg`)];let loaded=0;
+ assets.forEach(u=>{const i=new Image();i.onload=i.onerror=()=>loaded++;i.src=u});
+ const t0=performance.now(),NUM=document.getElementById('pnumx'),BAR=document.getElementById('pbar');let shown=0;
+ (function tick(){const real=loaded/assets.length,time=Math.min(1,(performance.now()-t0)/1800);const target=Math.min(real,time)*100;
+  shown+=(target-shown)*.12;if(target>=99.5&&shown>98.5)shown=100;NUM.textContent=String(Math.round(shown)).padStart(2,'0');BAR.style.transform=`scaleX(${shown/100})`;
+  if(shown<100)requestAnimationFrame(tick);else setTimeout(()=>P.classList.add('choosing'),250)})();
+ const enter=on=>{P.classList.add('done');document.documentElement.style.overflow='';if(lenis)lenis.start();setSound(on);setTimeout(()=>MB.classList.add('show'),900);setTimeout(()=>P.remove(),1700)};
+ document.getElementById('snd1').onclick=()=>enter(true);document.getElementById('snd0').onclick=()=>enter(false);
+})();
+
+/* ---------- dark footer: circle reveal + gentle auto-complete ---------- */
+(function(){const F=document.getElementById('fwrap');let idle=0,last=scrollY,dirDown=true,auto=false;
+ function upd(){if(!views.home.classList.contains('on'))return;const r=F.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh-r.top)/Math.min(r.height,vh)));
+  F.style.setProperty('--fr',(p*150).toFixed(1)+'%');return p}
+ addEventListener('scroll',()=>{dirDown=scrollY>=last;last=scrollY;const p=upd();clearTimeout(idle);
+  if(auto||p==null)return;idle=setTimeout(()=>{const q=upd();if(dirDown&&q>.3&&q<.97){auto=true;const end=document.documentElement.scrollHeight-innerHeight;
+   if(lenis)lenis.scrollTo(end,{duration:1.1,onComplete:()=>auto=false});else{scrollTo({top:end,behavior:'smooth'});setTimeout(()=>auto=false,1200)}}},160)},{passive:true});
+ addEventListener('resize',upd);upd()})();
+
+applyLang(LANG);
+</script>
+</body>
 </html>
